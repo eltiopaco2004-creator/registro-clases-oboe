@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Registro de Clases de Oboe · V11.2.6 · Revisión 48 · PRUEBA</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Registro de Clases de Oboe · V11.2.6 · Revisión 52 · PRUEBA</title>
 
 
 
@@ -806,6 +806,12 @@ header .header-actions #openAdmin{width:auto!important;min-width:100px!important
 #rubricBox button{-webkit-tap-highlight-color:transparent}
 #rubricBox button:focus{outline:0}
 #rubricBox button:focus-visible{outline:2px solid var(--g-blue)!important;outline-offset:1px}
+
+.rbx-lv button[aria-pressed=true][data-c=Sobresaliente]{background:#e6f4ea!important;border-color:#a8dab5!important;color:#188038!important}
+.rbx-lv button[aria-pressed=true][data-c=Notable]{background:var(--g-blue-s)!important;border-color:#aecbfa!important;color:var(--g-blue-d)!important}
+.rbx-lv button[aria-pressed=true][data-c=Suficiente]{background:#fef7e0!important;border-color:#fde293!important;color:#b06000!important}
+.rbx-lv button[aria-pressed=true][data-c=Insuficiente]{background:#fce8e6!important;border-color:#f6aea9!important;color:#c5221f!important}
+.rbx-chooser{flex-wrap:wrap}
 </style>
 <style id="rev46-extra-css">
 /* REV46 · seguimiento, boletín, festivos, ayudas de Clase */
@@ -836,19 +842,132 @@ header .header-actions #openAdmin{width:auto!important;min-width:100px!important
 .r46-rub-l{display:flex;gap:6px;align-items:flex-start;margin:3px 0;font-size:12.5px}.r46-rub-l i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:4px}
 #r46BolTab{overflow-x:auto}.r46-tab{font-size:12px}.r46-tab th,.r46-tab td{padding:4px 4px}@media(max-width:520px){.r46-tab td:first-child{width:34%}}
 .r46-bform{grid-template-columns:150px 150px 1fr}@media(max-width:620px){.r46-bform{grid-template-columns:1fr}}
+
+.r46-rubrow{border:1px solid var(--g-line);border-radius:8px;padding:8px 10px;margin:6px 0}
+.r46-rubhead{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.r46-rubdet{margin-top:6px}
+.r46-plan{margin:10px 0;padding:10px;background:var(--g-bg);border-radius:8px}
+.r46-ed{margin-top:12px;padding:12px;border:1px solid #aecbfa;border-radius:8px;background:#fff}
+.r46-ed h5{margin:14px 0 6px}
+.r46-edlv{display:grid;grid-template-columns:1fr 80px 40px auto;gap:6px;align-items:center;margin:4px 0}
+@media(max-width:560px){.r46-edlv{grid-template-columns:1fr 70px 40px}.r46-edlv .r46-chk{grid-column:1/-1;margin:0 0 6px}}
+.r46-edcr{border-top:1px solid var(--g-line);padding:8px 0;margin-top:8px}
+.r46-edcrh{display:flex;justify-content:space-between;align-items:center}
+.r46-edgrid{display:grid;grid-template-columns:2fr 1fr 80px;gap:8px}
+@media(max-width:560px){.r46-edgrid{grid-template-columns:1fr}}
+.r46-ed textarea,.r46-ed input[type=text],.r46-ed input:not([type]){width:100%;box-sizing:border-box}
+.r46-x{width:40px!important;min-width:0!important;padding:6px 0!important}.r46-edlv input{min-width:0}
+</style>
+<style id="rev50-extra-css">
+/* REV50 */
+.r50-click{cursor:pointer;transition:background .15s,box-shadow .15s}
+.r50-click:hover{background:#e3f0e6!important;box-shadow:0 0 0 2px #b9d8c6 inset}
+.r50-click:focus-visible,.r50-num:focus-visible{outline:3px solid #65af99;outline-offset:2px}
+.r50-num{text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;color:#17604f;border-radius:4px}
+.r50-num:hover{background:#e3f0e6}
+.r50-back{position:fixed;inset:0;background:#0a2a2466;z-index:200;display:flex;align-items:center;justify-content:center;padding:14px}
+.r50-dlg{background:#fff;border-radius:18px;max-width:640px;width:100%;max-height:calc(100dvh - 28px);display:flex;flex-direction:column;box-shadow:0 20px 70px #0a2a2455;padding:18px 18px 12px}
+.r50-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.r50-head h3{margin:0;font-size:18px}
+.r50-close{width:40px;height:40px;padding:0;border-radius:12px;margin:0}
+.r50-intro{margin:6px 0 8px;font-size:12px}
+.r50-list{overflow:auto;margin-top:6px;padding-right:2px}
+.r50-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);background:#fbfcf9;border-radius:12px;padding:10px 12px;margin:0 0 8px}
+.r50-main{min-width:0;overflow-wrap:anywhere}
+.r50-snip{font-size:11px;margin-top:2px}
+.r50-go{white-space:nowrap;font-size:12px;padding:7px 10px;margin:0}
+.r50-link{background:none!important;border:0;padding:0;margin:0;color:#17604f!important;text-decoration:underline;font-weight:650;font-size:inherit;cursor:pointer;box-shadow:none!important}
+.r50-chips-box{margin:8px 0 4px}
+.r50-chips-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px}
+.r50-pills{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.r50-pill{padding:4px 10px;font-size:11px;border-radius:20px;background:#f3f7f3;color:#476a5e;border:1px solid #dde9df;margin:0}
+.r50-pill.on{background:#16775f;color:#fff;border-color:#16775f}
+.r50-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:150px;overflow:auto;margin-top:4px}
+.r50-chip{padding:6px 10px;font-size:12px;border-radius:14px;background:#f8faf6;color:#2c5a4d;border:1px solid #cfe2d6;text-align:left;margin:0;line-height:1.3}
+.r50-chip:hover{background:#e3f0e6}
+.r50-chips-empty{font-size:11px}
+.r50-edrow{display:grid;grid-template-columns:1fr 150px 40px;gap:8px;align-items:start;margin:0 0 8px}
+.r50-edrow textarea{min-height:0;margin:0}
+.r50-edrow input{margin:0}
+.r50-new{display:grid;grid-template-columns:1fr 150px auto;gap:8px;align-items:start;margin:10px 0}
+.r50-new textarea{min-height:0;margin:0}.r50-new input{margin:0}
+.r50-diag{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.r50-diag>summary{cursor:pointer;font-weight:700}
+.r50-diag-out{margin-top:10px;font-size:12px}
+.r50-dl{padding:5px 0;border-bottom:1px dashed #e4ece4;overflow-wrap:anywhere}
+.r50-guide{margin-top:10px;font-size:12px}.r50-guide ol{padding-left:18px}.r50-guide li{margin:5px 0}
+@media(max-width:640px){
+ .r50-edrow{grid-template-columns:1fr 40px}.r50-edrow input{grid-column:1/2}
+ .r50-new{grid-template-columns:1fr}
+ .r50-row{flex-direction:column;align-items:stretch}.r50-go{align-self:flex-start}
+}
+.r50-fromrub{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#f8faf6}
+.r50-fromrub select{margin:6px 0}
+.r50-lvs{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px}
+.r50-lv{display:inline-flex;align-items:center;gap:5px;font-weight:500;margin:0}.r50-lv input{width:auto;margin:0}
+.r50-fold>summary{cursor:pointer;font-size:12px;font-weight:700;color:#17604f;padding:4px 0}
+</style>
+<style id="rev51-extra-css">
+/* REV51 */
+.r51-lv{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#f8faf6}
+.r51-hint{font-size:11px;margin-bottom:6px}
+.r51-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0;font-weight:600;font-size:12px}
+.r51-row select{width:auto;min-width:140px;margin:0;padding:6px 8px;font-size:12px!important}
+.r51-note{font-size:11px;margin-top:6px}
+.r51-crit{border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:8px 12px}
+.r51-crit legend{font-weight:700;font-size:13px;padding:0 6px}
+.r51-lvl{border-top:1px dashed #e4ece4;padding:8px 0}.r51-lvl:first-of-type{border-top:0}
+.r51-lname{font-weight:700;color:#17604f;font-size:12px}
+.r51-lvl label{display:block;font-size:11px;margin-top:6px}
+.r51-lvl textarea{width:100%;min-height:0;margin:2px 0 0}
+@media(max-width:640px){.r51-row{flex-direction:column;align-items:stretch}.r51-row select{width:100%}}
+</style>
+<style id="rev52-extra-css">
+.r52-sync{margin-top:12px;padding-top:10px;border-top:1px solid var(--line,#dadce0)}
+.r52-sync h4{margin:0 0 8px;font-size:15px}
+.r52-card{border-radius:12px;padding:10px 12px;border:1px solid #cfe8d5;background:#f3faf5;margin:6px 0}
+.r52-card.r52-bad{border-color:#f0c9c4;background:#fdf3f2}
+.r52-title{font-weight:700;margin-bottom:4px}
+.r52-card p{margin:4px 0}
+.r52-sec{margin-top:8px}
+.r52-sec ul{margin:4px 0 0;padding-left:20px}
+.r52-sec li{margin:2px 0;line-height:1.35}
+.r52-names{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.r52-names input{width:auto}
+.r52-sync details{margin:6px 0}
+.r52-sync summary{cursor:pointer;font-weight:600;padding:6px 0}
+.r52-hi{border:1px solid var(--line,#dadce0);border-radius:10px;padding:0 10px;margin:6px 0}
+.r52-hi .r52-card{margin:0 0 8px}
+.r52-contact{display:flex;flex-direction:column;gap:4px}
+.r52-crow{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.r52-clab{min-width:110px;font-size:12px;color:var(--muted,#5f6368)}
+.r52-main{font-size:11px;background:#e8f0fe;color:#1a56c4;border-radius:8px;padding:1px 7px;margin-left:4px}
+.r52-ced{grid-column:1/-1;display:flex;flex-direction:column;gap:12px}
+.r52-esec>b{display:inline-block;margin-bottom:6px}
+.r52-erow{display:grid;grid-template-columns:120px 1fr 1.4fr auto auto;gap:6px;align-items:center;margin:6px 0}
+.r52-erow.r52-first{background:#f3f7ff;border-radius:10px;padding:4px}
+.r52-erow select,.r52-erow input{min-width:0;width:100%}
+.r52-up,.r52-x{padding:6px 10px}
+@media(max-width:640px){
+ .r52-erow{grid-template-columns:1fr 1fr auto auto}
+ .r52-erow [data-f=v]{grid-column:1/3;grid-row:2}
+ .r52-erow [data-f=n]{grid-column:2}
+ .r52-erow .r52-up{grid-column:3;grid-row:1}.r52-erow .r52-x{grid-column:4;grid-row:1}
+ .r52-clab{min-width:0;width:100%}
+}
 </style>
 </head><body><div class="wrap">
 <div id="rev30VersionReopen"><button type="button" id="rev30BannerOpen" aria-controls="buildVersionBanner" aria-expanded="false">▸ Ver versión y novedades</button></div>
 <div id="buildVersionBanner" role="region" aria-label="Versión de prueba y novedades incluidas">
   <span class="build-version-marker">VERSIÓN NUEVA · PRUEBA</span>
-  <strong id="canonicalBuildBannerVersion">V11.2.6 · Revisión 48 · PRUEBA</strong>
-  <div class="build-version-detail"><b>NOVEDADES REV48:</b> Vacaciones y periodos sin clase: editar, borrar y reutilizar como plantilla en el curso siguiente. Los nombres de alumno que aparecen en listas de texto (previsualización de festivos, archivados, cierre de curso, búsqueda del seguimiento) se pueden pinchar para abrir la ficha. <b>REV47:</b> Fiabilidad: una ficha ya no se puede renombrar a un nombre y nivel con baja registrada (antes la marca local se olvidaba y la baja remota podía eliminarla al sincronizar). Festivos: botón Borrar en la lista, con copia previa sin audio. Al eliminar un alumno, el aviso explica que la baja es definitiva y propone Archivar. <b>REV46:</b> Ficha del alumno con media por criterio y nota del trimestre (60 % clases, 30 % examen/audición, 10 % extraordinarias; lo que no existe no cuenta). Informe trimestral con tabla por criterios y texto para el boletín (resumido, completo o solo niveles, con contador de caracteres). Copiar la valoración de la última clase. Aviso de copia de seguridad. Festivos editables y reutilizables como plantilla. Seguimiento pedagógico solo en Clase; Trabajo rápido plegado. <b>REV45:</b> Valoración de la clase con las rúbricas oficiales de Oboe EE y EP: pulsa el nivel de cada criterio y la nota se calcula (media ponderada). Si no valoras criterios, la nota se escribe a mano. Las clases anteriores conservan su valoración. <b>REV44:</b> La copia local previa a recuperar desde la nube también retira el audio. Revisadas todas las salidas de datos. <b>REV43:</b> Las descargas de versiones de la nube (y la copia antes de restaurar) retiran el audio y recalculan su SHA-256. <b>REV42:</b> Las copias previas que incluyen datos de la nube también retiran audios antiguos; nombres de descarga de versiones de la nube e informe de sincronización con fecha local. <b>REV41:</b> Las copias previas de limpieza de huérfanos y deshacer festivo ya no incluyen audio; copia integral con fecha local. <b>REV40:</b> Fecha por defecto y nombres de copia en hora local (sin desfase cerca de medianoche); comprobación de datos auxiliares menos frecuente y al ocultar o cerrar la pestaña. Sin cambios en sincronización ni en el formato de datos. <b>REV39:</b> Protección de argumentos HTML, audio solo local en IndexedDB; las copias conservan la referencia local, nunca el archivo de sonido, bajas locales atómicas, límite preventivo de nube, combinación recursiva de configuración y guardado único de clases. Estilos consolidados sin alterar su orden.  Contraseña no persistida, protección de conflictos de configuración, festivos sin archivados, importación protegida, viernes, CSV y control histórico. Listado completo de festivos por curso, recuperado de las clases sincronizadas y del registro independiente; actualización inmediata tras sincronizar. Botón Ajustes con texto y apartado Configuración general. Se conserva el informe visible de sincronización. Tipografía e iconos unificados en seguimiento semanal y mensual. Seguimiento pedagógico, repertorio, objetivos, notas privadas, búsqueda, informes individuales y colectivos, auditoría detallada.</div>
+  <strong id="canonicalBuildBannerVersion">V11.2.6 · Revisión 52 · PRUEBA</strong>
+  <div class="build-version-detail"><b>NOVEDADES REV52:</b> Informe de sincronización más claro (qué se ha subido y qué se ha bajado, con nombres de alumnos que puedes ocultar), historial de las últimas 10 sincronizaciones guardado en este dispositivo y el informe técnico anterior en «Para revisar con más detalle». Fichas: varios emails y teléfonos, cada uno con a quién corresponde; el primer email es el principal y el que se usa para enviar mensajes. <b>REV51:</b> Informe trimestral: nueva versión «Redactado», que elige la frase de cada criterio según su nivel (media del periodo, editable) y las encadena en un texto natural y neutro, ajustado al límite de caracteres. Las frases se corrigen en Ajustes → Frases del boletín redactado. Las frases frecuentes de la pestaña Clase quedan plegadas y sin ejemplos inventados. <b>REV50:</b> En el Historial, las cifras (alumnos, clases, faltas, media, última clase) se pueden pulsar y llevan a la lista que hay detrás; desde ella se abre la clase o la ficha. Frases frecuentes editables y agrupables para añadir con un toque al comentario de la clase (gestión en Ajustes, sincronizadas). Diagnóstico de sincronización de solo lectura con guía de prueba con dos dispositivos. <b>REV49:</b> Rúbricas propias: crear, editar, duplicar, borrar, importar y exportar (2–6 niveles con nombre y valor, 1–12 criterios con peso y descriptores, nivel mínimo para superar). La rúbrica se asigna una vez por curso y se mantiene en los siguientes. Cada clase guarda la rúbrica con la que se valoró. <b>REV48:</b> Vacaciones y periodos sin clase: editar, borrar y reutilizar como plantilla en el curso siguiente. Los nombres de alumno que aparecen en listas de texto (previsualización de festivos, archivados, cierre de curso, búsqueda del seguimiento) se pueden pinchar para abrir la ficha. <b>REV47:</b> Fiabilidad: una ficha ya no se puede renombrar a un nombre y nivel con baja registrada (antes la marca local se olvidaba y la baja remota podía eliminarla al sincronizar). Festivos: botón Borrar en la lista, con copia previa sin audio. Al eliminar un alumno, el aviso explica que la baja es definitiva y propone Archivar. <b>REV46:</b> Ficha del alumno con media por criterio y nota del trimestre (60 % clases, 30 % examen/audición, 10 % extraordinarias; lo que no existe no cuenta). Informe trimestral con tabla por criterios y texto para el boletín (resumido, completo o solo niveles, con contador de caracteres). Copiar la valoración de la última clase. Aviso de copia de seguridad. Festivos editables y reutilizables como plantilla. Seguimiento pedagógico solo en Clase; Trabajo rápido plegado. <b>REV45:</b> Valoración de la clase con las rúbricas oficiales de Oboe EE y EP: pulsa el nivel de cada criterio y la nota se calcula (media ponderada). Si no valoras criterios, la nota se escribe a mano. Las clases anteriores conservan su valoración. <b>REV44:</b> La copia local previa a recuperar desde la nube también retira el audio. Revisadas todas las salidas de datos. <b>REV43:</b> Las descargas de versiones de la nube (y la copia antes de restaurar) retiran el audio y recalculan su SHA-256. <b>REV42:</b> Las copias previas que incluyen datos de la nube también retiran audios antiguos; nombres de descarga de versiones de la nube e informe de sincronización con fecha local. <b>REV41:</b> Las copias previas de limpieza de huérfanos y deshacer festivo ya no incluyen audio; copia integral con fecha local. <b>REV40:</b> Fecha por defecto y nombres de copia en hora local (sin desfase cerca de medianoche); comprobación de datos auxiliares menos frecuente y al ocultar o cerrar la pestaña. Sin cambios en sincronización ni en el formato de datos. <b>REV39:</b> Protección de argumentos HTML, audio solo local en IndexedDB; las copias conservan la referencia local, nunca el archivo de sonido, bajas locales atómicas, límite preventivo de nube, combinación recursiva de configuración y guardado único de clases. Estilos consolidados sin alterar su orden.  Contraseña no persistida, protección de conflictos de configuración, festivos sin archivados, importación protegida, viernes, CSV y control histórico. Listado completo de festivos por curso, recuperado de las clases sincronizadas y del registro independiente; actualización inmediata tras sincronizar. Botón Ajustes con texto y apartado Configuración general. Se conserva el informe visible de sincronización. Tipografía e iconos unificados en seguimiento semanal y mensual. Seguimiento pedagógico, repertorio, objetivos, notas privadas, búsqueda, informes individuales y colectivos, auditoría detallada.</div>
   <div class="build-version-changes"><b>FUNCIONES ACUMULADAS:</b> altas y bajas de alumnos, borrado definitivo protegido, festivos, tareas anteriores, informes de sincronización y sincronización automática opcional.</div>
   <div class="build-version-caution">⚠️ PRUEBA: antes de sincronizar crea una copia integral del navegador con más información. No sincronices aún desde versiones anteriores. Después de recuperar datos en otro navegador, recarga la página.</div>
   <button type="button" class="rev30-banner-close" id="rev30BannerClose" aria-controls="buildVersionBanner" aria-expanded="true">✕ Cerrar este aviso</button>
 </div>
 <div id="rev19AuxStatus" role="status" style="font-size:12px;color:#15416b;margin:6px 0 12px"></div>
-<header><div class="brand"><span class="eyebrow">CUADERNO DOCENTE</span><h1 id="appTitle">Registro de Clases</h1><p class="muted" id="appSubtitle">Cuaderno digital de clases individuales</p><p id="appVersion" class="muted" style="font-size:11px;margin-top:2px">V11.2.6 · Revisión 48 · PRUEBA</p></div><div class="header-actions"><button id="openSync" type="button" aria-label="Abrir sincronización">☁</button><button id="openAdmin" type="button" aria-label="Abrir ajustes">⚙ <span class="admin-label">Ajustes</span></button></div></header>
+<header><div class="brand"><span class="eyebrow">CUADERNO DOCENTE</span><h1 id="appTitle">Registro de Clases</h1><p class="muted" id="appSubtitle">Cuaderno digital de clases individuales</p><p id="appVersion" class="muted" style="font-size:11px;margin-top:2px">V11.2.6 · Revisión 52 · PRUEBA</p></div><div class="header-actions"><button id="openSync" type="button" aria-label="Abrir sincronización">☁</button><button id="openAdmin" type="button" aria-label="Abrir ajustes">⚙ <span class="admin-label">Ajustes</span></button></div></header>
 
 
 <section class="card collapsed" id="lessonCard" aria-label="Clase">
@@ -1180,7 +1299,7 @@ function saveSettings(){
 }
 function applySettings(){
   const inst=currentInstrument();
-  document.title="Registro de Clases de Oboe · V11.2.6 · Revisión 48 · PRUEBA";
+  document.title="Registro de Clases de Oboe · V11.2.6 · Revisión 52 · PRUEBA";
   q("appTitle").textContent="🎵 Registro de Clases";
   q("appSubtitle").textContent=[inst,appSettings.teacher,appSettings.school].filter(Boolean).join(" · ")||"Cuaderno digital de clases individuales";
   q("teacherName").value=appSettings.teacher||"";
@@ -2776,7 +2895,7 @@ function updateForToday(){
   date:'fecha',time:'hora',course:'curso/nivel',schoolYear:'curso académico',name:'nombre',firstName:'nombre',lastName:'apellidos',
   email:'correo electrónico',phone:'teléfono',scheduleDay:'día del horario',scheduleTime:'hora del horario',
   objectives:'objetivos',repertoire:'repertorio',generalNotes:'observaciones generales',status:'estado',archived:'archivo/baja',
-  instrument:'instrumento',teacher:'nombre del profesor',school:'centro',evaluationPeriods:'periodos de evaluación trimestral',trimesterData:'notas de examen y trimestre',holidayTemplates:'plantilla de festivos',holidayRegistry:'calendario de festivos',holidays:'festivos',vacations:'vacaciones',
+  instrument:'instrumento',teacher:'nombre del profesor',school:'centro',evaluationPeriods:'periodos de evaluación trimestral',trimesterData:'notas de examen y trimestre',quickPhrases:'frases frecuentes',fraseBoletin:'frases del boletín redactado',emails:'correos electrónicos',phones:'teléfonos',customRubrics:'rúbricas propias',rubricPlan:'rúbrica asignada por curso',breakTemplates:'plantilla de periodos sin clase',holidayTemplates:'plantilla de festivos',holidayRegistry:'calendario de festivos',holidays:'festivos',vacations:'vacaciones',
   nonTeachingPeriods:'periodos no lectivos',startDate:'inicio de curso',endDate:'fin de curso'
  };
  function rev29Fields(a,b){
@@ -2861,7 +2980,7 @@ function updateForToday(){
  function rev29WriteReport(localBefore,cloudBefore,verified){
   const outgoing=rev29Difference(cloudBefore,verified,'Enviados a Supabase');
   const incoming=rev29Difference(localBefore,verified,'Recibidos en este dispositivo');
-  const report={at:new Date().toISOString(),version:'V11.2.6 REV48',outgoing,incoming};
+  const report={at:new Date().toISOString(),version:'V11.2.6 REV52',outgoing,incoming};
   try{localStorage.setItem(REV29_REPORT_KEY,JSON.stringify(report));if(outgoing.entries.length||incoming.entries.length)localStorage.setItem('registroSyncLastMeaningfulV36',JSON.stringify(report));}catch(err){console.warn('El informe detallado excede el almacenamiento disponible:',err);}
   return report;
  }
@@ -4042,7 +4161,7 @@ archivePanel();
 'use strict';
 const $=id=>document.getElementById(id);
 const status=$('integralBackupStatus'),preview=$('integralRestorePreview'),fileInput=$('integralRestoreFile');
-const VERSION='V11.2.6 · Revisión 48';
+const VERSION='V11.2.6 · Revisión 52';
 const DATA_KEYS=['oboeLessonsV2','oboeStudentsV1','oboeSchoolYearV1','registroClasesSettingsV1',
 'registroClasesSettingsMetaV1','registroClasesArchivosV1','registroClasesScheduleModeV1',
 'registroClasesScheduleSimulationV1','registroOboeCursoActivoV1','registroSyncAliasesV11',
@@ -4091,7 +4210,7 @@ $('integralExportBtn').addEventListener('click',async()=>{
    sourceDevice:'copia-local',audioStorage:backupAudioLocation(),data,counts:stats};
   const sha256=await hash(payload);
   const _d=new Date(),_p=n=>String(n).padStart(2,'0'),safeDate=isoDateLocal(_d)+'-'+_p(_d.getHours())+'-'+_p(_d.getMinutes())+'-'+_p(_d.getSeconds());
-  safeDownload({payload,sha256},'Registro_Oboe_COPIA_INTEGRAL_REV48_'+safeDate+'.json');
+  safeDownload({payload,sha256},'Registro_Oboe_COPIA_INTEGRAL_REV52_'+safeDate+'.json');
   message('Copia preparada: '+stats.students+' alumnos, '+stats.lessons+' clases, '+stats.keys+' grupos de datos. SHA-256: '+sha256.slice(0,16)+'…');
  }catch(e){message('No se pudo exportar la copia: '+e.message)}
 });
@@ -4580,14 +4699,14 @@ setTimeout(refresh,500);window.refreshPendingCalendar=refresh;
 (function(){
   'use strict';
   // UNA sola identificación visible para el aviso y la cabecera.
-  const BUILD=Object.freeze({version:'V11.2.6',revision:'48',correction:'periodos',status:'PRUEBA'});
+  const BUILD=Object.freeze({version:'V11.2.6',revision:'52',correction:'informe-contactos',status:'PRUEBA'});
   const caption=BUILD.version+' · Revisión '+BUILD.revision+' · '+BUILD.correction.toUpperCase()+' · '+BUILD.status;
   function updateVersion(){
     const banner=document.getElementById('canonicalBuildBannerVersion');
     const header=document.getElementById('appVersion');
     if(banner)banner.textContent=caption;
     if(header)header.textContent=caption;
-    document.documentElement.dataset.registroBuild='rev48-periodos';
+    document.documentElement.dataset.registroBuild='rev52-informe-contactos';
   }
   window.__registroCurrentBuild=BUILD;
   updateVersion();
@@ -4724,7 +4843,7 @@ const $=id=>document.getElementById(id), esc35=v=>String(v??'').replace(/[&<>"]/
 const target=$('syncBtn')?.closest('.config-section-block')||$('syncBtn')?.parentElement||$('configCard');
 if(!target)return;
 const panel=document.createElement('section');panel.id='rev35Control';
-panel.innerHTML=`<h3>🛡️ Centro de control de datos · REV48</h3><p class="rev35-info">Auditoría de solo lectura. Ningún registro se borra automáticamente. Primero descarga una copia integral antes de efectuar correcciones.</p>
+panel.innerHTML=`<h3>🛡️ Centro de control de datos · REV52</h3><p class="rev35-info">Auditoría de solo lectura. Ningún registro se borra automáticamente. Primero descarga una copia integral antes de efectuar correcciones.</p>
 <div id="rev35Signal" role="status">Estado: sin comprobar</div>
 <div class="rev35-actions"><button type="button" id="rev35CheckLocal" class="secondary">📊 Auditar este navegador</button><button type="button" id="rev35CheckCloud" class="secondary">☁️ Comparar con Supabase</button><button type="button" id="rev35Backup" class="secondary">⬇ Descargar copia preventiva</button></div>
 <pre id="rev35Audit" aria-live="polite">Pulsa Auditar o Comparar para comprobar los registros.</pre>
@@ -4732,7 +4851,7 @@ panel.innerHTML=`<h3>🛡️ Centro de control de datos · REV48</h3><p class="r
 <details><summary>📅 Recuperar registro independiente de festivos</summary><p class="rev35-info">Reconstruye fechas y descripciones a partir de clases existentes que estén marcadas como festivo; no modifica ni duplica esas clases.</p><div class="rev35-actions"><button type="button" id="rev35Holidays" class="secondary">Previsualizar festivos</button><button type="button" id="rev35HolidaysSave" class="secondary">Guardar registro de festivos</button></div><div id="rev35HolidayStatus" role="status"></div></details>`;
 target.insertAdjacentElement('afterend',panel);
 const output=$('rev35Audit'), status=$('rev35Signal');
-const download=document.createElement('button');download.type='button';download.textContent='Descargar informe de auditoría';download.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([output.textContent],{type:'text/plain'}));a.download='Auditoria_REV48.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};output.after(download);
+const download=document.createElement('button');download.type='button';download.textContent='Descargar informe de auditoría';download.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([output.textContent],{type:'text/plain'}));a.download='Auditoria_REV52.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};output.after(download);
 let lastCloud=null,candidates=[],holidayPreview=[];
 const coreFields=['students','lessons','appSettings','deletedStudentKeys','deletedLessonIds','auxiliaryState'];
 const yy=x=>{const m=/^(\d{4})-(\d{2})$/.exec(String(x||''));return m?Number(m[1]):null;};
@@ -4752,7 +4871,7 @@ function showLocal(){
  const unknown=[];const prefixes=['oboe','registro'];
  for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(!prefixes.some(p=>key.toLowerCase().startsWith(p)))continue;
   if(/token|password|auth|session|jwt|apikey|access|refresh|supabase/i.test(key))continue;
-  if(key===SK||key===LK||key===SETK||key===YK||key==='registroOboeCursoActivoV1'||key==='registroSyncDeletedStudentsV1'||key==='registroSyncDeletedLessonsV1'||key==='registroClasesSettingsMetaV1')continue;
+  if(key===SK||key===LK||key===SETK||key===YK||key==='registroOboeCursoActivoV1'||key==='registroSyncDeletedStudentsV1'||key==='registroSyncDeletedLessonsV1'||key==='registroClasesSettingsMetaV1'||key==='oboeSyncHistoryV1'||key==='oboeSyncShowNamesV1')continue;
   if(key in au)continue;
   unknown.push(key);
  }
@@ -4844,7 +4963,7 @@ $('rev35HolidaysSave').addEventListener('click',()=>{
 });
 $('rev35Backup').addEventListener('click',()=>{
  try{const data={format:'registro-oboe-rev35-preventiva',at:new Date().toISOString(),...syncPayload(),auxiliaryState:window.__rev19AuxProbe?.merge(null)||{}};
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});downloadFile(blob,'Registro_Oboe_REV48_PREVENTIVA_'+isoDateLocal(new Date())+'.json');
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});downloadFile(blob,'Registro_Oboe_REV52_PREVENTIVA_'+isoDateLocal(new Date())+'.json');
   output.textContent='Copia preventiva descargada. Comprueba que aparece en Descargas.';
  }catch(e){output.textContent='❌ '+e.message;}
 });
@@ -4928,7 +5047,51 @@ const CORTOS=['Posición','Técnica','Interpretación','Sonido y afinación','Au
 const round1=n=>Math.round(n*10)/10;
 const fmt=n=>round1(n).toFixed(1).replace('.',',');
 const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let etapa='EE',etapaElegida=null,sel={},manual=false,autoWritten=false,lastStudent=null,applying=false;
+let etapa='EE',etapaElegida=null,sel={},manual=false,autoWritten=false,lastStudent=null,applying=false,curRub=null;
+const OFICIALES=['EE','EP'];
+const CATS=['Sobresaliente','Notable','Suficiente','Insuficiente'];
+function oficial(id){
+  const d=DATA[id];if(!d)return null;
+  return {id,titulo:d.titulo,oficial:true,niveles:NIVELES.slice(),valores:{...VALORES},min:'Suficiente',
+    criterios:d.criterios.map(c=>({...c,corto:CORTOS[c.n-1]}))};
+}
+function deCustom(c){
+  if(!c||!Array.isArray(c.levels)||!Array.isArray(c.criteria))return null;
+  const niveles=c.levels.map(l=>String(l.name)),valores={};c.levels.forEach(l=>{valores[String(l.name)]=Number(l.value);});
+  const mi=Math.min(Math.max(Number(c.minIndex)||0,0),niveles.length-1);
+  return {id:c.id,titulo:c.name||'Rúbrica propia',oficial:false,niveles,valores,min:niveles[mi],
+    criterios:c.criteria.map((k,i)=>{const o={n:i+1,peso:Number(k.peso)||0,nombre:String(k.name||''),corto:String(k.short||k.name||''),detalle:String(k.detalle||'')};
+      niveles.forEach((l,j)=>{o[l]=String((k.descs||[])[j]||'');});return o;})};
+}
+function customs(){try{const m=appSettings.customRubrics;return m&&typeof m==='object'?m:{};}catch(e){return {};}}
+function getRub(id){if(OFICIALES.includes(id))return oficial(id);const c=customs()[id];return c?deCustom({...c,id}):null;}
+function allRubrics(){return [...OFICIALES.map(oficial),...Object.entries(customs()).map(([id,c])=>deCustom({...c,id})).filter(Boolean)];}
+function efPlan(y){
+  let plan=null,from=null;
+  try{
+    const m=appSettings.rubricPlan||{};
+    if(m[y]){plan=m[y];from=y;}
+    else{const ks=Object.keys(m).filter(k=>k<y).sort();if(ks.length){from=ks[ks.length-1];plan=m[from];}}
+  }catch(e){}
+  const base={EE:'EE',EP:'EP'};
+  return {plan:{...base,...(plan||{})},from,inherited:!!plan&&from!==y};
+}
+function rubDeCurso(c){
+  const t=etapaDeCurso(c),p=efPlan(year()).plan;
+  const id=t?p[t]:p.otro;
+  return id&&getRub(id)?id:(t||null);
+}
+function catOf(rub,lvl){
+  const n=rub.niveles.length,i=rub.niveles.indexOf(lvl);
+  if(i<0)return 'Suficiente';
+  return CATS[n<2?0:Math.round(i/(n-1)*3)];
+}
+function nivelMasCercano(rub,m){
+  let best=null,bd=1e9;
+  for(const l of rub.niveles){const d=Math.abs(rub.valores[l]-m);if(d<bd-1e-9||(Math.abs(d-bd)<1e-9&&rub.valores[l]>rub.valores[best])){bd=d;best=l;}}
+  return best;
+}
+function rub(){return curRub||getRub(etapa)||oficial('EE');}
 
 function etapaDeCurso(c){c=String(c||'');if(/profesional/i.test(c))return 'EP';if(/elemental/i.test(c))return 'EE';return null;}
 function cursoActual(){
@@ -4938,28 +5101,29 @@ function cursoActual(){
   try{if(editingLessonId){const h=lessons.find(x=>x.id===editingLessonId);if(h)return h.course;}}catch(e){}
   return null;
 }
-function etapaAhora(){const d=etapaDeCurso(cursoActual());return d||etapaElegida||etapa;}
-function criterios(){return DATA[etapa].criterios;}
-function hechos(){return criterios().filter(c=>sel[c.n]);}
+function etapaAhora(){const d=rubDeCurso(cursoActual());const e=d||etapaElegida||etapa;return getRub(e)?e:'EE';}
+function criterios(){return rub().criterios;}
+function hechos(){const R=rub();return criterios().filter(c=>sel[c.n]&&R.valores[sel[c.n]]!=null);}
 function calculo(){
   const done=hechos();if(!done.length)return null;
   const w=done.reduce((a,c)=>a+c.peso,0);
-  return {nota:round1(done.reduce((a,c)=>a+c.peso*VALORES[sel[c.n]],0)/w),n:done.length,peso:w};
+  const R=rub();return {nota:round1(done.reduce((a,c)=>a+c.peso*R.valores[sel[c.n]],0)/w),n:done.length,peso:w};
 }
 function legacyCount(){try{return Object.keys(ratings||{}).filter(k=>ratings[k]!=null).length;}catch(e){return 0;}}
 
 function paint(){
   const box=$('rubricBox');if(!box)return;
-  const desconocida=!etapaDeCurso(cursoActual());
+  const R=rub(),all=allRubrics();
+  const desconocida=!etapaDeCurso(cursoActual())||all.length>2;
   const crits=criterios();
-  let h=`<div class="rbx-etapa"><span>Rúbrica oficial ${etapa} · ${esc2(DATA[etapa].titulo)}</span>`;
-  if(desconocida)h+=`<span class="rbx-chooser" role="group" aria-label="Rúbrica">${['EE','EP'].map(e=>`<button type="button" data-etapa="${e}" aria-pressed="${etapa===e}">${e}</button>`).join('')}</span>`;
+  let h=`<div class="rbx-etapa"><span>${R.oficial?`Rúbrica oficial ${esc2(R.id)} · ${esc2(R.titulo)}`:`Rúbrica · ${esc2(R.titulo)}`}</span>`;
+  if(desconocida)h+=`<span class="rbx-chooser" role="group" aria-label="Rúbrica">${all.map(e=>`<button type="button" data-etapa="${esc2(e.id)}" aria-pressed="${R.id===e.id}" title="${esc2(e.titulo)}">${esc2(e.oficial?e.id:(e.titulo.length>14?e.titulo.slice(0,13)+'…':e.titulo))}</button>`).join('')}</span>`;
   h+=`</div>`;
   h+=crits.map(c=>`<div class="rbx-crit" data-n="${c.n}">
     <div class="rbx-top"><div class="rbx-name">${c.n}. ${esc2(c.nombre)}</div><span class="rbx-right"><span class="rbx-peso">${c.peso} %</span><button type="button" class="rbx-info" data-info="${c.n}" aria-expanded="false" aria-label="Qué se valora en este criterio">i</button></span></div>
     <div class="rbx-det" id="rbxDet${c.n}">${esc2(c.detalle)}</div>
-    <div class="rbx-lv" role="group" aria-label="${esc2(c.nombre)}">${NIVELES.map(l=>`<button type="button" data-l="${l}" data-n="${c.n}" aria-pressed="${sel[c.n]===l}"><span class="f">${l}</span><span class="sh">${l==='Notable'?'Notable':l.slice(0,5)+'.'}</span></button>`).join('')}</div>
-    <div class="rbx-desc${sel[c.n]?' on':''}" id="rbxDesc${c.n}">${sel[c.n]?esc2(c[sel[c.n]]):''}</div></div>`).join('');
+    <div class="rbx-lv" role="group" aria-label="${esc2(c.nombre)}" style="grid-template-columns:repeat(${R.niveles.length},1fr)">${R.niveles.map(l=>`<button type="button" data-l="${esc2(l)}" data-c="${catOf(R,l)}" data-n="${c.n}" aria-pressed="${sel[c.n]===l}"><span class="f">${esc2(l)}</span><span class="sh">${esc2(l.length<=8?l:l.slice(0,5)+'.')}</span></button>`).join('')}</div>
+    <div class="rbx-desc${sel[c.n]&&c[sel[c.n]]?' on':''}" id="rbxDesc${c.n}">${sel[c.n]?esc2(c[sel[c.n]]||''):''}</div></div>`).join('');
   h+=`<div class="rbx-warn" id="rbxWarn" hidden></div>
   <div class="rbx-sum"><div><small>Nota calculada</small><b id="rbxBig">—</b></div><div class="rbx-det2" id="rbxSumDet"></div></div>
   <div class="rbx-legacy" id="rbxLegacy" hidden></div>`;
@@ -4970,16 +5134,17 @@ function calc(write){
   const r=calculo(),done=hechos();
   const big=$('rbxBig'),det=$('rbxSumDet'),warn=$('rbxWarn'),leg=$('rbxLegacy');
   if(!big)return;
-  const bad=done.filter(c=>sel[c.n]==='Insuficiente');
+  const R=rub(),minV=R.valores[R.min];
+  const bad=done.filter(c=>R.valores[sel[c.n]]<minV);
   warn.hidden=!bad.length;
-  if(bad.length)warn.textContent='Insuficiente en: '+bad.map(c=>CORTOS[c.n-1]).join(', ')+'. El mínimo para superar la asignatura es Suficiente en cada criterio.';
+  if(bad.length)warn.textContent=[...new Set(bad.map(c=>sel[c.n]))].join(' / ')+' en: '+bad.map(c=>c.corto).join(', ')+'. El mínimo para superar la asignatura es '+R.min+' en cada criterio.';
   const g=$('grade');
   if(!r){
     big.textContent='—';det.textContent='Sin criterios valorados: escribe la nota a mano.';
     if(write&&!manual&&autoWritten&&g){applying=true;g.value='';applying=false;autoWritten=false;}
   }else{
     big.textContent=fmt(r.nota);
-    let t=`${r.n} de 6 criterios · peso sobre ${r.peso} %`;
+    let t=`${r.n} de ${criterios().length} criterios · peso sobre ${r.peso} %`;
     if(manual&&g&&g.value!==''&&Number(g.value)!==r.nota)t+=` · <button type="button" class="rbx-auto" id="rbxAuto">Nota manual ${esc2(String(g.value).replace('.',','))} · ↺ usar ${fmt(r.nota)}</button>`;
     det.innerHTML=t;
     if(write&&!manual&&g){applying=true;g.value=String(r.nota);applying=false;autoWritten=true;}
@@ -4997,12 +5162,12 @@ function calc(write){
 function updateToggle(){
   try{
     const sp=document.querySelector('#quickClassToggle .rubric-count');const n=hechos().length;
-    if(sp&&(n>0||!legacyCount()))sp.textContent=' · '+n+'/6';
+    if(sp&&(n>0||!legacyCount()))sp.textContent=' · '+n+'/'+criterios().length;
   }catch(e){}
 }
 function comentario(){
   const done=hechos();if(!done.length)return '';
-  return 'Rúbrica '+etapa+': '+done.map(c=>CORTOS[c.n-1]+' '+sel[c.n]).join(' · ');
+  const R=rub();return 'Rúbrica '+(R.oficial?R.id:R.titulo)+': '+done.map(c=>c.corto+' '+sel[c.n]).join(' · ');
 }
 function afterSummary(){
   try{
@@ -5015,30 +5180,40 @@ function afterSummary(){
 }
 function snapshot(){
   const done=hechos();if(!done.length)return undefined;
-  const r=calculo(),niveles={},pesos={};
-  criterios().forEach(c=>{pesos[c.n]=c.peso;if(sel[c.n])niveles[c.n]=sel[c.n];});
-  return {v:1,etapa,manual:!!manual,nota:r?r.nota:null,niveles,pesos,valores:{...VALORES}};
+  const r=calculo(),niveles={},pesos={},R=rub();
+  hechos().forEach(c=>{niveles[c.n]=sel[c.n];});
+  criterios().forEach(c=>{pesos[c.n]=c.peso;});
+  const o={v:R.oficial?1:2,etapa:R.id,manual:!!manual,nota:r?r.nota:null,niveles,pesos,valores:{...R.valores}};
+  if(!R.oficial)o.def={titulo:R.titulo,niveles:R.niveles.slice(),min:R.min,criterios:R.criterios.map(c=>({n:c.n,nombre:c.nombre,corto:c.corto,peso:c.peso}))};
+  return o;
 }
 function load(x){
-  sel={};manual=false;autoWritten=false;etapaElegida=null;
+  sel={};manual=false;autoWritten=false;etapaElegida=null;curRub=null;
   const r=x&&x.rubric;
   if(r&&r.niveles){
-    if(DATA[r.etapa]){etapa=r.etapa;etapaElegida=r.etapa;}
-    Object.entries(r.niveles).forEach(([n,l])=>{if(NIVELES.includes(l))sel[n]=l;});
+    const base=getRub(r.etapa);
+    if(r.def){
+      curRub={id:r.etapa,titulo:r.def.titulo,oficial:false,niveles:r.def.niveles.slice(),valores:{...(r.valores||{})},min:r.def.min,
+        criterios:r.def.criterios.map((c,i)=>{const o={...c};const b=base&&base.criterios[i]&&base.criterios[i].nombre===c.nombre?base.criterios[i]:null;
+          r.def.niveles.forEach(l=>{o[l]=b?(b[l]||''):'';});o.detalle=b?b.detalle:'';return o;})};
+      etapa=r.etapa;etapaElegida=r.etapa;
+    }else if(base){etapa=r.etapa;etapaElegida=r.etapa;}
+    const R=rub();
+    Object.entries(r.niveles).forEach(([n,l])=>{if(R.valores[l]!=null)sel[n]=l;});
     manual=!!r.manual;autoWritten=!manual&&Object.keys(sel).length>0;
   }else{etapa=etapaAhora();}
   lastStudent=$('student').value;
   paint();
 }
 function applyNiveles(niv){
-  sel={};Object.entries(niv||{}).forEach(([n,l])=>{if(NIVELES.includes(l)&&criterios().some(c=>String(c.n)===String(n)))sel[n]=l;});
+  sel={};const R=rub();Object.entries(niv||{}).forEach(([n,l])=>{if(R.valores[l]!=null&&criterios().some(c=>String(c.n)===String(n)))sel[n]=l;});
   manual=false;paint();calc(true);afterSummary();window.__lessonDirty=true;
 }
-function reset(){sel={};manual=false;autoWritten=false;etapaElegida=null;etapa=etapaAhora();lastStudent=$('student')?$('student').value:null;paint();}
+function reset(){sel={};manual=false;autoWritten=false;etapaElegida=null;curRub=null;etapa=etapaAhora();lastStudent=$('student')?$('student').value:null;paint();}
 function refresh(){
   const nuevo=etapaAhora(),id=$('student').value;
   if(id===lastStudent&&nuevo===etapa)return;
-  lastStudent=id;etapa=nuevo;paint();
+  lastStudent=id;etapa=nuevo;curRub=null;paint();
 }
 
 document.addEventListener('click',e=>{
@@ -5046,14 +5221,14 @@ document.addEventListener('click',e=>{
   const inf=e.target.closest('button[data-info]');
   if(inf){const d=$('rbxDet'+inf.dataset.info),on=!d.classList.contains('on');d.classList.toggle('on',on);inf.setAttribute('aria-expanded',String(on));return;}
   const ch=e.target.closest('button[data-etapa]');
-  if(ch){etapaElegida=ch.dataset.etapa;etapa=etapaElegida;paint();calc(true);return;}
+  if(ch){etapaElegida=ch.dataset.etapa;etapa=etapaElegida;curRub=null;sel={};paint();calc(true);return;}
   if(e.target.closest('#rbxAuto')){manual=false;calc(true);return;}
   const b=e.target.closest('button[data-l]');if(!b)return;
   const n=b.dataset.n,l=b.dataset.l;
   if(sel[n]===l)delete sel[n];else sel[n]=l;
   const c=criterios().find(x=>String(x.n)===n);
   box.querySelectorAll(`button[data-n="${n}"]`).forEach(x=>x.setAttribute('aria-pressed',String(sel[n]===x.dataset.l)));
-  const d=$('rbxDesc'+n);d.classList.toggle('on',!!sel[n]);d.textContent=sel[n]?c[sel[n]]:'';
+  const d=$('rbxDesc'+n);const tx=sel[n]?(c[sel[n]]||''):'';d.classList.toggle('on',!!tx);d.textContent=tx;
   window.__lessonDirty=true;
   calc(true);afterSummary();
 });
@@ -5069,19 +5244,21 @@ try{
   const prevSummary=updateRubricSummary;updateRubricSummary=function(){prevSummary();afterSummary();};
 }catch(e){console.warn('Rúbrica: no se pudieron enlazar las funciones existentes',e);}
 
+const nomCrit=(r,n)=>r.def&&r.def.criterios?((r.def.criterios.find(c=>String(c.n)===String(n))||{}).corto||('Criterio '+n)):(CORTOS[n-1]||('Criterio '+n));
 window.rubricLine=function(r){
   if(!r||!r.niveles)return '';
-  const t=Object.keys(r.niveles).sort().map(n=>CORTOS[n-1]+' '+r.niveles[n]).join(' · ');
-  return `<div class="muted"><b>Rúbrica ${esc2(r.etapa||'')}:</b> ${esc2(t)}${r.nota!=null?` · calculada ${fmt(r.nota)}`:''}${r.manual?' · nota manual':''}</div>`;
+  const t=Object.keys(r.niveles).sort((a,b)=>a-b).map(n=>nomCrit(r,n)+' '+r.niveles[n]).join(' · ');
+  return `<div class="muted"><b>Rúbrica ${esc2(r.def?r.def.titulo:(r.etapa||''))}:</b> ${esc2(t)}${r.nota!=null?` · calculada ${fmt(r.nota)}`:''}${r.manual?' · nota manual':''}</div>`;
 };
 window.rubricCsvCells=function(x){
-  const r=x&&x.rubric;const out=[r?r.etapa:''];
-  for(let n=1;n<=6;n++)out.push(r&&r.niveles?(r.niveles[n]||''):'');
+  const r=x&&x.rubric;const out=[r?(r.def?r.def.titulo:r.etapa):''];
+  for(let n=1;n<=6;n++)out.push(r&&r.niveles&&r.niveles[n]?(r.def?nomCrit(r,n)+': ':'')+r.niveles[n]:'');
   out.push(r&&r.nota!=null?String(r.nota).replace('.',','):'');
   return out;
 };
 window.rubricDATA=DATA;window.rubricVALORES=VALORES;window.rubricNIVELES=NIVELES;
-window.rubricUI={apply:applyNiveles,etapa:()=>etapa,load,reset,refresh,snapshot,hasData:()=>hechos().length>0,comment:comentario,count:()=>hechos().length,_state:()=>({etapa,sel:{...sel},manual})};
+window.rubricAPI={getRub,allRubrics,efPlan,rubDeCurso,catOf,nivelMasCercano,etapaDeCurso,OFICIALES,deCustom};
+window.rubricUI={apply:applyNiveles,etapa:()=>etapa,repaint:()=>{curRub=null;etapa=etapaAhora();paint();afterSummary();},load,reset,refresh,snapshot,hasData:()=>hechos().length>0,comment:comentario,count:()=>hechos().length,_state:()=>({etapa,sel:{...sel},manual})};
 etapa=etapaAhora();lastStudent=$('student')?$('student').value:null;
 paint();afterSummary();
 try{if(typeof window.render==='function')window.render();}catch(e){}
@@ -5093,15 +5270,15 @@ try{if(typeof window.render==='function')window.render();}catch(e){}
 'use strict';
 const $=id=>document.getElementById(id);
 const D=window.rubricDATA,V=window.rubricVALORES,NIV=window.rubricNIVELES;
-if(!D)return;
+const API=window.rubricAPI;
+if(!D||!API)return;
 const esc2=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const round1=n=>Math.round(n*10)/10;
 const f1=n=>round1(n).toFixed(1).replace('.',',');
 const TRIM=['1.º trimestre','2.º trimestre','3.º trimestre'];
 const CORTOS=['Posición','Técnica','Interpretación','Sonido y afinación','Autonomía','Memorización'];
 const LARGOS=['Posición y control corporal','Estereotipos técnicos','Estereotipos interpretativos','Sonoridad y afinación','Autonomía y repertorio','Memorización'];
-const etapaDeCurso=c=>{c=String(c||'');return /profesional/i.test(c)?'EP':/elemental/i.test(c)?'EE':null;};
-const nivelDe=m=>m>=8?'Sobresaliente':m>=6?'Notable':m>=4?'Suficiente':'Insuficiente';
+const etapaDeCurso=c=>API.rubDeCurso(c);
 const num=v=>(v===''||v==null||!Number.isFinite(Number(v)))?null:Number(v);
 const readOnly=()=>{try{return isHistoricalReadOnly();}catch(e){return false;}};
 
@@ -5131,16 +5308,29 @@ function mediaClases(list){
   const g=list.map(l=>num(l.grade)).filter(v=>v!==null);
   return g.length?{m:g.reduce((a,b)=>a+b,0)/g.length,n:g.length}:null;
 }
-function filasCrit(list,etapaPref){
-  let etapa=etapaPref;
-  if(!etapa){const last=list.filter(l=>l.rubric&&l.rubric.niveles).sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];etapa=last&&D[last.rubric.etapa]?last.rubric.etapa:'EE';}
-  const rows=D[etapa].criterios.map(c=>{
+function filasCrit(list,pref){
+  let id=pref;
+  const rl=list.filter(l=>l.rubric&&l.rubric.niveles&&l.rubric.etapa).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  if(rl.length&&(!id||!API.getRub(id)||!rl.some(l=>l.rubric.etapa===id)))id=rl[0].rubric.etapa;
+  if(!id)id='EE';
+  let R=API.getRub(id);
+  if(!R){
+    const l=list.find(l=>l.rubric&&l.rubric.etapa===id&&l.rubric.def);
+    R=l?{id,titulo:l.rubric.def.titulo,oficial:false,niveles:l.rubric.def.niveles.slice(),valores:{...l.rubric.valores},min:l.rubric.def.min,criterios:l.rubric.def.criterios.map(c=>({...c}))}:API.getRub('EE');
+  }
+  const rows=R.criterios.map(c=>{
     const vals=[];
-    for(const l of list){const r=l.rubric;if(r&&r.etapa===etapa&&r.niveles&&V[r.niveles[c.n]]!=null)vals.push(V[r.niveles[c.n]]);}
+    for(const l of list){
+      const r=l.rubric;if(!r||r.etapa!==R.id||!r.niveles)continue;
+      const lv=r.niveles[c.n];if(lv==null)continue;
+      const v=r.valores&&r.valores[lv]!=null?Number(r.valores[lv]):R.valores[lv];
+      if(v!=null&&Number.isFinite(v))vals.push(v);
+    }
     const mean=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;
-    return {n:c.n,peso:c.peso,mean,nivel:mean==null?null:nivelDe(mean),count:vals.length,nombre:c.nombre};
+    return {n:c.n,peso:c.peso,mean,nivel:mean==null?null:API.nivelMasCercano(R,mean),count:vals.length,nombre:c.nombre,
+      largo:R.oficial?LARGOS[c.n-1]:c.nombre,corto:R.oficial?CORTOS[c.n-1]:(c.corto||c.nombre)};
   });
-  return {etapa,rows,any:rows.some(r=>r.count>0)};
+  return {etapa:R.id,rub:R,rows,any:rows.some(r=>r.count>0),otras:rl.filter(l=>l.rubric.etapa!==R.id).length};
 }
 const trimData=(y,id,idx)=>((appSettings.trimesterData||{})[y]||{})[id]?.[idx]||{};
 function compute(id,y,idx,over){
@@ -5171,11 +5361,12 @@ function perSel(y,ps){
   const i=ps.findIndex(p=>p&&p.start<=t&&t<=p.end);
   return i>=0?String(i):'all';
 }
-function barras(rows){
+function barras(rows,R){
+  const mx=Math.max(...R.niveles.map(l=>R.valores[l]));
   return rows.map(r=>{
-    const w=r.mean==null?0:Math.round(r.mean/9*100);
-    return `<div class="r46-row"><div class="r46-n">${esc2(CORTOS[r.n-1])} <small>${r.peso} %</small></div>
-      <div class="r46-bar"><i class="lv-${r.nivel||'none'}" style="width:${Math.min(100,w)}%"></i></div>
+    const w=r.mean==null?0:Math.round(r.mean/mx*100);
+    return `<div class="r46-row"><div class="r46-n">${esc2(r.corto)} <small>${r.peso} %</small></div>
+      <div class="r46-bar"><i class="lv-${r.nivel?API.catOf(R,r.nivel):'none'}" style="width:${Math.min(100,w)}%"></i></div>
       <div class="r46-v">${r.mean==null?'—':f1(r.mean)+' · '+r.nivel}</div><div class="r46-c">${r.count} cl.</div></div>`;
   }).join('');
 }
@@ -5185,14 +5376,15 @@ function calcHTML(r){
 function fichaHTML(s){
   const y=year(),ps=periodos(y),per=perSel(y,ps),idx=per==='all'?null:Number(per);
   const list=clases(s.id,y,idx),fc=filasCrit(list,etapaDeCurso(s.course));
-  let h=`<div class="profile-block r46-fic" id="r46Fic" data-sid="${esc2(s.id)}"><h3>Valoración por criterios · ${esc2(fc.etapa)}</h3>
+  let h=`<div class="profile-block r46-fic" id="r46Fic" data-sid="${esc2(s.id)}"><h3>Valoración por criterios · ${esc2(fc.rub.oficial?fc.etapa:fc.rub.titulo)}</h3>
    <div class="r46-sel"><label for="r46Per">Periodo</label><select id="r46Per"><option value="all"${per==='all'?' selected':''}>Curso completo</option>${TRIM.map((t,i)=>`<option value="${i}"${per===String(i)?' selected':''}${ps[i]?'':' disabled'}>${t}${ps[i]?'':' (sin fechas)'}</option>`).join('')}</select></div>`;
   if(fc.any){
-    h+=barras(fc.rows);
-    const bad=fc.rows.filter(r=>r.nivel==='Insuficiente');
-    if(bad.length)h+=`<div class="r46-warn">Atención: nivel Insuficiente en ${bad.map(r=>CORTOS[r.n-1]).join(', ')}. Para superar la asignatura se necesita al menos Suficiente en cada criterio.</div>`;
-    h+=`<div class="muted r46-hint">Media de los niveles (Sobresaliente 9 · Notable 7 · Suficiente 5 · Insuficiente 3) en las clases asistidas del periodo.</div>`;
-  }else h+=`<p class="muted">No hay clases valoradas con la rúbrica oficial en este periodo.</p>`;
+    const R=fc.rub;h+=barras(fc.rows,R);
+    const bad=fc.rows.filter(r=>r.nivel&&R.valores[r.nivel]<R.valores[R.min]);
+    if(bad.length)h+=`<div class="r46-warn">Atención: nivel ${esc2([...new Set(bad.map(r=>r.nivel))].join(' / '))} en ${esc2(bad.map(r=>r.corto).join(', '))}. Para superar la asignatura se necesita al menos ${esc2(R.min)} en cada criterio.</div>`;
+    h+=`<div class="muted r46-hint">Media de los niveles (${esc2(R.niveles.map(l=>l+' '+R.valores[l]).join(' · '))}) en las clases asistidas del periodo.</div>`;
+    if(fc.otras)h+=`<div class="muted r46-hint">${fc.otras} clase(s) del periodo se valoraron con otra rúbrica y no se incluyen aquí.</div>`;
+  }else h+=`<p class="muted">No hay clases valoradas con rúbrica en este periodo.</p>`;
   const cm=mediaClases(list);
   h+=`<div class="r46-media">Media de notas de clase: <b>${cm?f1(cm.m):'—'}</b>${cm?` <span class="muted">(${cm.n} clases con nota)</span>`:''}</div>`;
   if(idx!=null){
@@ -5259,26 +5451,29 @@ const LIMK='oboeBoletinLimitV1';
 const bol={mode:'res',dirty:false,ctx:null};
 function limite(){try{const v=Number(localStorage.getItem(LIMK));return v>0?v:700;}catch(e){return 700;}}
 function textoBoletin(ctx,mode,conNota){
-  const rows=ctx.fc.rows.filter(r=>r.count>0);
+  const rows=ctx.fc.rows.filter(r=>r.count>0),R=ctx.fc.rub;
   if(!rows.length)return '';
+  if(mode==='red')return window.r51Compose?window.r51Compose(ctx,conNota,Number($('r46Lim')&&$('r46Lim').value)||limite()):'';
+  const desc=r=>String((R.criterios[r.n-1]||{})[r.nivel]||'').trim();
+  const first=(t,n)=>{t=t.replace(/\.$/,'');const i=t.search(/\.\s/);let x=i>0?t.slice(0,i):t;return x.length>n?x.slice(0,n-1).trimEnd()+'…':x;};
   let t;
-  if(mode==='full')t=rows.map(r=>`• ${LARGOS[r.n-1]} (${r.peso} %): ${D[ctx.fc.etapa].criterios[r.n-1][r.nivel]}`).join('\n');
-  else if(mode==='min')t=rows.map(r=>`${CORTOS[r.n-1]}: ${r.nivel}`).join('. ')+'.';
-  else t=rows.map(r=>`${LARGOS[r.n-1]}: ${condensada(ctx.fc.etapa,r.n,r.nivel)}.`).join(' ');
+  if(mode==='full')t=rows.map(r=>`• ${r.largo} (${r.peso} %): ${desc(r)||r.nivel}`).join('\n');
+  else if(mode==='min')t=rows.map(r=>`${r.corto}: ${r.nivel}`).join('. ')+'.';
+  else t=rows.map(r=>`${r.largo}: ${R.oficial?condensada(ctx.fc.etapa,r.n,r.nivel):(desc(r)?first(desc(r),160):r.nivel)}.`).join(' ');
   if(conNota&&ctx.res.final!=null)t+=(mode==='full'?'\n':' ')+`Calificación del ${TRIM[ctx.idx].toLowerCase()}: ${f1(ctx.res.final)}.`;
   return t;
 }
 function tablaHTML(ctx){
   const rows=ctx.fc.rows;
   let h=`<table class="r46-tab"><thead><tr><th>Criterio</th><th>Peso</th><th>Media</th><th>Nivel</th><th>Cl.</th></tr></thead><tbody>`;
-  h+=rows.map(r=>`<tr><td>${esc2(LARGOS[r.n-1])}</td><td>${r.peso} %</td><td>${r.mean==null?'—':f1(r.mean)}</td><td>${r.nivel||'—'}</td><td>${r.count}</td></tr>`).join('');
+  h+=rows.map(r=>`<tr><td>${esc2(r.largo)}</td><td>${r.peso} %</td><td>${r.mean==null?'—':f1(r.mean)}</td><td>${r.nivel||'—'}</td><td>${r.count}</td></tr>`).join('');
   h+=`</tbody></table>`;
   h+=`<p class="r46-calc-line"><b>Nota del trimestre:</b> ${ctx.res.final!=null?f1(ctx.res.final)+(ctx.res.manual?' (fijada a mano)':' (propuesta)'):'—'} · ${esc2(breakdownText(ctx.res))}</p>`;
   return h;
 }
 function textoInforme(ctx){
-  const L=['VALORACIÓN POR CRITERIOS (rúbrica oficial '+ctx.fc.etapa+')'];
-  for(const r of ctx.fc.rows)L.push(`${LARGOS[r.n-1]} (${r.peso} %): ${r.mean==null?'sin valorar':'media '+f1(r.mean)+' · '+r.nivel+' · '+r.count+' clases'}`);
+  const L=['VALORACIÓN POR CRITERIOS ('+(ctx.fc.rub.oficial?'rúbrica oficial '+ctx.fc.etapa:'rúbrica '+ctx.fc.rub.titulo)+')'];
+  for(const r of ctx.fc.rows)L.push(`${r.largo} (${r.peso} %): ${r.mean==null?'sin valorar':'media '+f1(r.mean)+' · '+r.nivel+' · '+r.count+' clases'}`);
   L.push('','CALIFICACIÓN DEL TRIMESTRE',ctx.res.final!=null?`Nota: ${f1(ctx.res.final)}${ctx.res.manual?' (fijada a mano)':' (propuesta)'}`:'Nota: sin datos',breakdownText(ctx.res));
   return L.join('\n');
 }
@@ -5288,7 +5483,7 @@ function ensureBol(){
   b=document.createElement('div');b.id='r46Bol';b.className='r46-bol';b.hidden=true;
   b.innerHTML=`<h4>Criterios y texto para el boletín</h4><div id="r46BolTab"></div>
    <div class="r46-modes" role="group" aria-label="Versión del texto">
-    <button type="button" data-mode="res" aria-pressed="true">Resumido</button><button type="button" data-mode="full" aria-pressed="false">Completo (descriptores oficiales)</button><button type="button" data-mode="min" aria-pressed="false">Solo niveles</button></div>
+    <button type="button" data-mode="res" aria-pressed="true">Resumido</button><button type="button" data-mode="full" aria-pressed="false">Completo (descriptores oficiales)</button><button type="button" data-mode="min" aria-pressed="false">Solo niveles</button><button type="button" data-mode="red" aria-pressed="false">Redactado</button></div>
    <div class="r46-lim"><label for="r46Lim">Límite de caracteres</label><input id="r46Lim" type="number" min="50" step="50" inputmode="numeric"><label class="r46-chk"><input type="checkbox" id="r46NotaChk" checked> Incluir la nota</label></div>
    <textarea id="r46BolText" rows="8" aria-label="Texto del boletín (editable)"></textarea>
    <div id="r46Counter" class="r46-counter" role="status"></div>
@@ -5322,6 +5517,7 @@ function regen(){
   $('r46BolText').value=textoBoletin(bol.ctx,bol.mode,$('r46NotaChk').checked)||'';
   if(!$('r46BolText').value)$('r46BolText').placeholder='No hay clases valoradas con la rúbrica en este periodo.';
   bol.dirty=false;counter();
+  if(window.r51Panel)window.r51Panel(bol,regen);
 }
 (function(){
   const pv=$('rev32Preview');if(!pv)return;
@@ -5332,7 +5528,7 @@ function regen(){
     const y=year(),idx=Number($('rev32Quarter').value),sid=$('rev32Student').value;
     const s=students.find(x=>String(x.id)===String(sid));if(!s)return;
     const fc=filasCrit(clases(s.id,y,idx),etapaDeCurso(s.course)),res=compute(s.id,y,idx);
-    bol.ctx={fc,res,idx};
+    bol.ctx={fc,res,idx,s,over:{}};
     // Texto plano dentro del informe editable
     const sec=textoInforme(bol.ctx);
     queueMicrotask(()=>{const ed=$('rev35EvalEditor');
@@ -5695,20 +5891,1067 @@ function regen(){
   scan(document.body);
 })();
 
-/* ---------- Rúbricas: dónde verlas ---------- */
+/* ---------- Rúbricas: ver, asignar por curso, crear, editar, importar y exportar ---------- */
 (function(){
   const cfg=$('rev32Evaluations');if(!cfg)return;
   const blk=document.createElement('div');blk.className='config-section-block';blk.id='r46Rubricas';
-  const tabla=e=>`<details><summary><b>${e}</b> · ${esc2(D[e].titulo)}</summary>`+D[e].criterios.map(c=>`<div class="r46-rub"><div><b>${c.n}. ${esc2(c.nombre)}</b> <span class="r46-peso">${c.peso} %</span></div><div class="muted">${esc2(c.detalle)}</div>`+NIV.map(l=>`<div class="r46-rub-l"><i class="lv-${l}"></i><span><b>${l}</b> (${V[l]}): ${esc2(c[l])}</span></div>`).join('')+`</div>`).join('')+`</details>`;
   blk.innerHTML=`<h3>📋 Rúbricas de evaluación</h3>
-   <p class="muted">Rúbricas oficiales de las programaciones de Oboe 2026-27 que se usan al valorar cada clase (pestaña Clase → Valoración de la clase; el botón «i» de cada criterio muestra qué se valora y, al elegir un nivel, aparece su descriptor). Niveles: Sobresaliente 9 · Notable 7 · Suficiente 5 · Insuficiente 3. Para superar la asignatura hace falta al menos Suficiente en cada criterio.</p>
-   ${tabla('EE')}${tabla('EP')}
-   <div class="r46-actions"><button type="button" class="secondary" id="r46RubDl">Descargar rúbricas (JSON)</button></div>
-   <p class="muted">Todavía no se pueden cargar ni modificar rúbricas propias desde la app: está previsto en la siguiente entrega (editor de rúbricas propias por usuario, con importación y exportación). El JSON descargado servirá de plantilla.</p>`;
+   <p class="muted">La rúbrica se asigna una vez por curso y se mantiene en los cursos siguientes hasta que la cambies. Al valorar una clase (pestaña Clase) se usa la rúbrica asignada al curso del alumno, y se puede cambiar para esa clase concreta. Cada clase guarda la rúbrica con la que se valoró: si luego la editas, las clases antiguas no cambian.</p>
+   <div id="r46RubPlan"></div>
+   <div id="r46RubList"></div>
+   <div class="r46-actions"><button type="button" class="secondary" id="r46RubNew">➕ Nueva rúbrica</button><button type="button" class="secondary" id="r46RubImport">Importar rúbrica (JSON)</button><button type="button" class="secondary" id="r46RubDl">Descargar rúbricas oficiales (JSON)</button><input type="file" id="r46RubFile" accept="application/json,.json" hidden></div>
+   <div id="r46RubEditor" hidden></div><div id="r46RubMsg" class="r46-msg" role="status"></div>`;
   cfg.after(blk);
-  $('r46RubDl').addEventListener('click',()=>{
-    const url=URL.createObjectURL(new Blob([JSON.stringify({niveles:NIV,valores:V,EE:D.EE,EP:D.EP},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='Rubricas_Oboe_2026-27.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const msg=t=>{$('r46RubMsg').textContent=t;};
+  const custom=()=>(appSettings.customRubrics&&typeof appSettings.customRubrics==='object')?appSettings.customRubrics:{};
+  const dmy=ts=>{const d=new Date(ts);return isNaN(d)?'':d.toLocaleDateString('es-ES');};
+  let open=new Set();
+
+  /* ----- plan por curso ----- */
+  function planHTML(){
+    const y=year(),ef=API.efPlan(y),all=API.allRubrics(),ro=readOnly();
+    const opt=(sel,vacio)=>(vacio?`<option value=""${!sel?' selected':''}>(elegir al valorar cada clase)</option>`:'')+all.map(r=>`<option value="${esc2(r.id)}"${sel===r.id?' selected':''}>${esc2(r.oficial?r.titulo+' (oficial)':r.titulo)}</option>`).join('');
+    const p=ef.plan;
+    let h=`<div class="r46-plan"><h4>Rúbrica asignada al curso ${esc2(y)}</h4><div class="r46-grid">
+      <div><label for="r46PlanEE">Enseñanzas Elementales</label><select id="r46PlanEE" data-pk="EE"${ro?' disabled':''}>${opt(p.EE)}</select></div>
+      <div><label for="r46PlanEP">Enseñanzas Profesionales</label><select id="r46PlanEP" data-pk="EP"${ro?' disabled':''}>${opt(p.EP)}</select></div>
+      <div><label for="r46PlanOtro">Otros cursos</label><select id="r46PlanOtro" data-pk="otro"${ro?' disabled':''}>${opt(p.otro,true)}</select></div></div>`;
+    if(ef.inherited)h+=`<p class="muted r46-hint">Se mantiene la rúbrica del curso ${esc2(ef.from)}. <button type="button" class="secondary" id="r46PlanOk"${ro?' disabled':''}>Confirmar para este curso</button></p>`;
+    else if(ef.from)h+=`<p class="muted r46-hint">Asignada para este curso${p.updatedAt?' el '+dmy(p.updatedAt):''}. Si cambias de curso se mantendrá automáticamente.</p>`;
+    else h+=`<p class="muted r46-hint">Usando las rúbricas oficiales por defecto.</p>`;
+    return h+'</div>';
+  }
+  function savePlan(patch){
+    const y=year(),ef=API.efPlan(y),map=appSettings.rubricPlan||{};
+    const next={...map,[y]:{...ef.plan,...patch,updatedAt:Date.now()}};
+    if(saveSettings({rubricPlan:next})){msg('✅ Rúbrica del curso '+y+' guardada.');try{if(window.rubricUI&&!rubricUI.hasData())rubricUI.repaint();}catch(e){}}else msg('❌ No se pudo guardar.');
+    draw();
+  }
+  blk.addEventListener('change',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.pk;if(k&&!readOnly())savePlan({[k]:e.target.value});});
+
+  /* ----- lista ----- */
+  function detalle(R){
+    return R.criterios.map(c=>`<div class="r46-rub"><div><b>${c.n}. ${esc2(c.nombre)}</b> <span class="r46-peso">${c.peso} %</span></div>${c.detalle?`<div class="muted">${esc2(c.detalle)}</div>`:''}`+R.niveles.map(l=>`<div class="r46-rub-l"><i class="lv-${API.catOf(R,l)}"></i><span><b>${esc2(l)}</b> (${R.valores[l]}): ${esc2(c[l]||'—')}</span></div>`).join('')+`</div>`).join('');
+  }
+  function listHTML(){
+    const ro=readOnly();
+    return API.allRubrics().map(R=>`<div class="r46-rubrow" data-rid="${esc2(R.id)}"><div class="r46-rubhead"><div><strong>${esc2(R.titulo)}</strong> <span class="r46-peso">${R.oficial?'Oficial':'Propia'}</span><div class="muted">${esc2(R.niveles.map(l=>l+' '+R.valores[l]).join(' · '))} · ${R.criterios.length} criterios · mínimo para superar: ${esc2(R.min)}</div></div>
+      <div class="r46-fbtns"><button type="button" class="secondary" data-ra="view">${open.has(R.id)?'Ocultar':'Ver'}</button><button type="button" class="secondary" data-ra="dup"${ro?' disabled':''}>Duplicar</button>${R.oficial?'':`<button type="button" class="secondary" data-ra="edit"${ro?' disabled':''}>✏️ Editar</button>`}<button type="button" class="secondary" data-ra="exp">Exportar</button>${R.oficial?'':`<button type="button" class="danger" data-ra="del"${ro?' disabled':''}>🗑 Borrar</button>`}</div></div>
+      ${open.has(R.id)?`<div class="r46-rubdet">${detalle(R)}</div>`:''}</div>`).join('');
+  }
+  function draw(){$('r46RubPlan').innerHTML=planHTML();$('r46RubList').innerHTML=listHTML();}
+
+  /* ----- borrador / validación ----- */
+  function draftFrom(R,nombre){
+    return {id:null,name:nombre,levels:R.niveles.map(l=>({name:l,value:R.valores[l]})),minIndex:Math.max(0,R.niveles.indexOf(R.min)),
+      criteria:R.criterios.map(c=>({name:c.nombre,short:c.corto&&c.corto!==c.nombre?c.corto:'',peso:c.peso,detalle:c.detalle||'',descs:R.niveles.map(l=>c[l]||'')}))};
+  }
+  function clean(d){
+    const err=t=>({err:t});
+    const name=String(d.name||'').trim();if(!name||name.length>80)return err('Escribe un nombre para la rúbrica (máx. 80 caracteres).');
+    if(!Array.isArray(d.levels)||d.levels.length<2||d.levels.length>6)return err('La rúbrica necesita entre 2 y 6 niveles.');
+    const seen=new Set(),levels=[];
+    for(const l of d.levels){
+      const n=String(l.name||'').trim(),v=Number(l.value);
+      if(!n||n.length>30)return err('Cada nivel necesita un nombre (máx. 30 caracteres).');
+      if(seen.has(n.toLowerCase()))return err('Hay dos niveles con el mismo nombre: «'+n+'».');seen.add(n.toLowerCase());
+      if(!Number.isFinite(v)||v<0||v>10)return err('El valor del nivel «'+n+'» debe estar entre 0 y 10.');
+      levels.push({name:n,value:Math.round(v*100)/100});
+    }
+    const mi=Number(d.minIndex);if(!(mi>=0&&mi<levels.length))return err('Elige el nivel mínimo para superar la asignatura.');
+    if(!Array.isArray(d.criteria)||d.criteria.length<1||d.criteria.length>12)return err('La rúbrica necesita entre 1 y 12 criterios.');
+    const criteria=[];
+    for(const c of d.criteria){
+      const n=String(c.name||'').trim(),p=Number(c.peso);
+      if(!n||n.length>120)return err('Cada criterio necesita un nombre (máx. 120 caracteres).');
+      if(!Number.isFinite(p)||p<=0||p>100)return err('El peso del criterio «'+n+'» debe estar entre 1 y 100.');
+      criteria.push({name:n,short:String(c.short||'').trim().slice(0,24),peso:p,detalle:String(c.detalle||'').trim().slice(0,300),descs:levels.map((_,j)=>String((c.descs||[])[j]||'').trim().slice(0,600))});
+    }
+    return {ok:{name,levels,minIndex:mi,criteria}};
+  }
+  const newId=()=>'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+
+  /* ----- editor ----- */
+  let draft=null;
+  function editorHTML(){
+    const d=draft,sumP=d.criteria.reduce((a,c)=>a+(Number(c.peso)||0),0);
+    return `<div class="r46-ed"><h4>${d.id?'Editar rúbrica':'Nueva rúbrica'}</h4>
+     <label for="r46EdName">Nombre</label><input id="r46EdName" maxlength="80" value="${esc2(d.name)}">
+     <h5>Niveles <small class="muted">(ordénalos de mejor a peor; el valor es la nota 0–10 que aporta)</small></h5>
+     ${d.levels.map((l,i)=>`<div class="r46-edlv" data-i="${i}"><input data-f="ln" maxlength="30" value="${esc2(l.name)}" aria-label="Nombre del nivel ${i+1}"><input data-f="lv" type="number" min="0" max="10" step=".1" value="${esc2(l.value)}" aria-label="Valor del nivel ${i+1}"><button type="button" class="danger r46-x" data-ea="dl" data-i="${i}"${d.levels.length<=2?' disabled':''} aria-label="Quitar nivel">✕</button><label class="r46-chk"><input type="radio" name="r46Min" data-f="min" value="${i}"${d.minIndex===i?' checked':''}> mínimo para superar</label></div>`).join('')}
+     <button type="button" class="secondary" data-ea="al"${d.levels.length>=6?' disabled':''}>➕ Añadir nivel</button>
+     <h5>Criterios <small class="muted">(suma de pesos: ${sumP} %; no hace falta que sea 100, se reparte proporcionalmente)</small></h5>
+     ${d.criteria.map((c,i)=>`<div class="r46-edcr" data-i="${i}"><div class="r46-edcrh"><b>Criterio ${i+1}</b><button type="button" class="danger" data-ea="dc" data-i="${i}"${d.criteria.length<=1?' disabled':''}>Quitar</button></div>
+       <div class="r46-edgrid"><div><label>Nombre</label><input data-f="cn" maxlength="120" value="${esc2(c.name)}"></div><div><label>Nombre corto</label><input data-f="cs" maxlength="24" value="${esc2(c.short)}" placeholder="opcional"></div><div><label>Peso %</label><input data-f="cp" type="number" min="1" max="100" step="1" value="${esc2(c.peso)}"></div></div>
+       <label>Qué se valora (opcional)</label><input data-f="cd" maxlength="300" value="${esc2(c.detalle)}">
+       ${d.levels.map((l,j)=>`<label>Descriptor · ${esc2(l.name||'nivel '+(j+1))}</label><textarea data-f="cx" data-j="${j}" rows="2" maxlength="600">${esc2((c.descs||[])[j]||'')}</textarea>`).join('')}</div>`).join('')}
+     <button type="button" class="secondary" data-ea="ac"${d.criteria.length>=12?' disabled':''}>➕ Añadir criterio</button>
+     <div class="r46-actions"><button type="button" class="primary" data-ea="save">Guardar rúbrica</button><button type="button" class="secondary" data-ea="cancel">Cancelar</button></div></div>`;
+  }
+  function collect(){
+    const ed=$('r46RubEditor');if(!ed||!draft)return;
+    draft.name=ed.querySelector('#r46EdName').value;
+    draft.levels=[...ed.querySelectorAll('.r46-edlv')].map(r=>({name:r.querySelector('[data-f=ln]').value,value:r.querySelector('[data-f=lv]').value}));
+    const m=ed.querySelector('[data-f=min]:checked');draft.minIndex=m?Number(m.value):0;
+    draft.criteria=[...ed.querySelectorAll('.r46-edcr')].map(r=>({name:r.querySelector('[data-f=cn]').value,short:r.querySelector('[data-f=cs]').value,peso:r.querySelector('[data-f=cp]').value,detalle:r.querySelector('[data-f=cd]').value,descs:[...r.querySelectorAll('[data-f=cx]')].map(t=>t.value)}));
+  }
+  function showEditor(){const ed=$('r46RubEditor');ed.hidden=false;ed.innerHTML=editorHTML();ed.scrollIntoView({block:'nearest'});}
+  function closeEditor(){draft=null;const ed=$('r46RubEditor');ed.hidden=true;ed.innerHTML='';}
+
+  function exportRub(R){
+    const c=draftFrom(R,R.titulo);delete c.id;
+    const url=URL.createObjectURL(new Blob([JSON.stringify({tipo:'rubrica-oboe',v:1,rubrica:c},null,2)],{type:'application/json'})),a=document.createElement('a');
+    a.href=url;a.download='Rubrica_'+R.titulo.replace(/[^\wÁÉÍÓÚÜÑáéíóúüñ-]+/g,'_')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function saveRub(id,c){
+    const map={...custom(),[id]:{...c,id,updatedAt:Date.now()}};
+    return saveSettings({customRubrics:map});
+  }
+
+  blk.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.id==='r46PlanOk'){if(!readOnly())savePlan({});return;}
+    if(b.id==='r46RubNew'){if(readOnly())return;draft={id:null,name:'',levels:[{name:'Sobresaliente',value:9},{name:'Notable',value:7},{name:'Suficiente',value:5},{name:'Insuficiente',value:3}],minIndex:2,criteria:[{name:'',short:'',peso:100,detalle:'',descs:['','','','']}]};showEditor();return;}
+    if(b.id==='r46RubImport'){$('r46RubFile').click();return;}
+    if(b.id==='r46RubDl'){
+      const url=URL.createObjectURL(new Blob([JSON.stringify({niveles:NIV,valores:V,EE:D.EE,EP:D.EP},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='Rubricas_Oboe_2026-27.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return;
+    }
+    const ra=b.dataset.ra;
+    if(ra){
+      const id=b.closest('.r46-rubrow').dataset.rid,R=API.getRub(id);if(!R)return;
+      if(ra==='view'){open.has(id)?open.delete(id):open.add(id);draw();return;}
+      if(ra==='exp'){exportRub(R);return;}
+      if(readOnly())return;
+      if(ra==='dup'){draft=draftFrom(R,'Copia de '+R.titulo);draft.id=null;showEditor();return;}
+      if(ra==='edit'){draft=draftFrom(R,R.titulo);draft.id=id;showEditor();return;}
+      if(ra==='del'){
+        if(!confirm('¿Borrar la rúbrica «'+R.titulo+'»? Las clases ya valoradas la conservan. Si estaba asignada a algún curso, volverá a la rúbrica oficial.'))return;
+        const map={...custom()};delete map[id];
+        const plan=JSON.parse(JSON.stringify(appSettings.rubricPlan||{}));
+        for(const y of Object.keys(plan))for(const k of Object.keys(plan[y]))if(plan[y][k]===id)plan[y][k]=(k==='otro'?'':k);
+        if(saveSettings({customRubrics:map,rubricPlan:plan})){msg('✅ Rúbrica borrada.');try{if(window.rubricUI&&!rubricUI.hasData())rubricUI.repaint();}catch(e){}}else msg('❌ No se pudo borrar.');
+        draw();return;
+      }
+    }
+    const ea=b.dataset.ea;
+    if(ea&&draft){
+      collect();
+      const i=Number(b.dataset.i);
+      if(ea==='al'){draft.levels.push({name:'Nivel '+(draft.levels.length+1),value:0});draft.criteria.forEach(c=>c.descs.push(''));showEditor();return;}
+      if(ea==='dl'){draft.levels.splice(i,1);draft.criteria.forEach(c=>c.descs.splice(i,1));if(draft.minIndex>=draft.levels.length)draft.minIndex=draft.levels.length-1;else if(draft.minIndex>i)draft.minIndex--;showEditor();return;}
+      if(ea==='ac'){draft.criteria.push({name:'',short:'',peso:10,detalle:'',descs:draft.levels.map(()=>'')});showEditor();return;}
+      if(ea==='dc'){draft.criteria.splice(i,1);showEditor();return;}
+      if(ea==='cancel'){closeEditor();return;}
+      if(ea==='save'){
+        const r=clean(draft);if(r.err){msg('❌ '+r.err);return;}
+        const id=draft.id||newId();
+        if(saveRub(id,r.ok)){msg('✅ Rúbrica «'+r.ok.name+'» guardada. Asígnala al curso arriba para usarla al valorar.');closeEditor();draw();try{if(window.rubricUI&&!rubricUI.hasData())rubricUI.repaint();}catch(e){}}else msg('❌ No se pudo guardar.');
+      }
+    }
   });
+  $('r46RubFile').addEventListener('change',e=>{
+    const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||readOnly())return;
+    if(f.size>500000){msg('❌ El archivo es demasiado grande para ser una rúbrica.');return;}
+    f.text().then(t=>{
+      let j;try{j=JSON.parse(t);}catch(err){msg('❌ El archivo no es un JSON válido.');return;}
+      if(!j||j.tipo!=='rubrica-oboe'||!j.rubrica){msg('❌ El archivo no es una rúbrica exportada por esta aplicación.');return;}
+      const r=clean(j.rubrica);if(r.err){msg('❌ Rúbrica no válida: '+r.err);return;}
+      if(saveRub(newId(),r.ok)){msg('✅ Rúbrica «'+r.ok.name+'» importada.');draw();}else msg('❌ No se pudo guardar.');
+    });
+  });
+  const pr=render;try{render=function(...a){const x=pr.apply(this,a);try{if($('r46RubEditor').hidden)draw();}catch(e){}return x;};}catch(e){}
+  draw();
+})();
+})();
+</script>
+<script id="rev50-extra">
+/* REV50 · Números clicables en Historial, frases frecuentes, diagnóstico de sincronización */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtD=d=>{try{const x=new Date(d+'T12:00:00');return isNaN(x)?String(d||''):x.toLocaleDateString('es-ES');}catch(e){return String(d||'');}};
+const num=v=>(v===''||v==null||!Number.isFinite(Number(v)))?null:Number(v);
+
+/* ---------- Guardado en ajustes sincronizados ---------- */
+function saveSettings(patch){
+  const prev=appSettings,meta=localStorage.getItem(SETTINGS_META_KEY);
+  try{
+    const next={...appSettings,...patch};
+    localStorage.setItem(SETK,JSON.stringify(next));appSettings=next;
+    markSettingsUpdated();recordSyncChange('settings','updated');markLocalSyncDirty();
+    return true;
+  }catch(e){
+    appSettings=prev;
+    try{localStorage.setItem(SETK,JSON.stringify(prev));if(meta===null)localStorage.removeItem(SETTINGS_META_KEY);else localStorage.setItem(SETTINGS_META_KEY,meta);}catch(_){}
+    return false;
+  }
+}
+
+/* =====================================================================
+   1) NÚMEROS CLICABLES EN EL HISTORIAL
+   ===================================================================== */
+(function(){
+  const hist=$('history');if(!hist)return;
+  const KINDS={alumnos:'Alumnos',clases:'Clases',faltas:'Faltas',media:'Media',ultima:'Última clase'};
+  const LABEL2KIND={'Alumnos':'alumnos','Clases':'clases','Faltas':'faltas','Media':'media','Última clase':'ultima'};
+  const ids=()=>typeof historyIdentities==='function'?historyIdentities():students;
+
+  function scope(sid){
+    let studs;
+    if(sid)studs=ids().filter(s=>String(s.id)===String(sid));
+    else studs=(typeof historyList==='function'?historyList():students.filter(s=>!s.archived));
+    const set=new Set(studs.map(s=>String(s.id)));
+    const y=year();
+    const ls=lessons.filter(x=>lessonYear(x)===y&&set.has(String(x.studentId)))
+      .sort((a,b)=>(b.date||'').localeCompare(a.date||'')||((b.created||0)-(a.created||0)));
+    return {studs,ls,y};
+  }
+  const nameOf=id=>{const s=ids().find(x=>String(x.id)===String(id));return s?displayName(s.name):'(alumno eliminado)';};
+  const stateTxt=x=>x.attendance==='falta'?'🔴 Falta':x.attendance==='festivo'?'📅 Festivo':'🟢 Asiste';
+  const hasGrade=x=>x.attendance==='asiste'&&x.grade!==null&&x.grade!==''&&num(x.grade)!==null;
+
+  function lessonRow(x,showName){
+    const g=hasGrade(x)?` · <b>Nota ${esc(x.grade)}</b>`:'';
+    const txt=String(x.obs||x.autoComment||'').trim();
+    const short=txt.length>150?txt.slice(0,147)+'…':txt;
+    return `<div class="r50-row">
+      <div class="r50-main"><b>${esc(fmtD(x.date))}</b>${showName?` · <button type="button" class="r50-link" data-r50s="${esc(x.studentId)}">${esc(nameOf(x.studentId))}</button>`:''} · ${stateTxt(x)}${g}
+      ${short?`<div class="muted r50-snip">${esc(short)}</div>`:''}</div>
+      <button type="button" class="secondary r50-go" data-r50e="${esc(x.id)}">Abrir clase</button></div>`;
+  }
+
+  function build(kind,sid){
+    const {studs,ls,y}=scope(sid);
+    const who=sid&&studs[0]?displayName(studs[0].name):'';
+    let title,body,intro='';
+    const real=ls.filter(x=>x.attendance!=='festivo');
+    if(kind==='alumnos'){
+      title='Alumnos';
+      const list=studs.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'es'));
+      body=list.length?list.map(s=>{
+        const n=real.filter(x=>String(x.studentId)===String(s.id)).length;
+        return `<div class="r50-row"><div class="r50-main"><button type="button" class="r50-link" data-r50s="${esc(s.id)}">${esc(displayName(s.name))}</button><div class="muted r50-snip">${esc(s.course||'')} · ${n} ${n===1?'clase':'clases'}</div></div>
+          <button type="button" class="secondary r50-go" data-r50s="${esc(s.id)}">Ver ficha</button></div>`;
+      }).join(''):'<p class="muted">No hay alumnos en esta lista.</p>';
+    }else if(kind==='clases'){
+      title='Clases';
+      intro=`${real.length} ${real.length===1?'clase':'clases'} en el curso ${esc(y)}${who?' · '+esc(who):''}.`;
+      body=real.length?real.map(x=>lessonRow(x,!sid)).join(''):'<p class="muted">No hay clases registradas.</p>';
+    }else if(kind==='faltas'){
+      title='Faltas';
+      const f=ls.filter(x=>x.attendance==='falta');
+      intro=`${f.length} ${f.length===1?'falta':'faltas'} en el curso ${esc(y)}${who?' · '+esc(who):''}.`;
+      body=f.length?f.map(x=>lessonRow(x,!sid)).join(''):'<p class="muted">No hay faltas registradas.</p>';
+    }else if(kind==='media'){
+      title='Media';
+      const g=ls.filter(hasGrade);
+      const avg=g.length?(g.reduce((p,x)=>p+Number(x.grade),0)/g.length):null;
+      intro=g.length?`Media ${avg.toFixed(1).replace('.',',')} calculada con ${g.length} ${g.length===1?'nota':'notas'} del curso ${esc(y)}${who?' · '+esc(who):''}. Las faltas y festivos no cuentan.`:'Todavía no hay notas.';
+      body=g.length?g.map(x=>lessonRow(x,!sid)).join(''):'<p class="muted">No hay clases con nota.</p>';
+    }else{
+      title='Última clase';
+      const l=real[0];
+      body=l?lessonRow(l,!sid):'<p class="muted">No hay clases registradas.</p>';
+    }
+    return {title:title+(who?' · '+who:''),intro,body};
+  }
+
+  let lastFocus=null;
+  function close(){const m=$('r50Det');if(m)m.remove();document.removeEventListener('keydown',onKey,true);if(lastFocus&&lastFocus.focus)try{lastFocus.focus();}catch(e){}}
+  function onKey(e){if(e.key==='Escape'){e.stopPropagation();close();}}
+  function open(kind,sid){
+    close();lastFocus=document.activeElement;
+    const b=build(kind,sid);
+    const m=document.createElement('div');m.id='r50Det';m.className='r50-back';
+    m.innerHTML=`<div class="r50-dlg" role="dialog" aria-modal="true" aria-label="${esc(b.title)}">
+      <div class="r50-head"><h3>${esc(b.title)}</h3><button type="button" class="secondary r50-close" aria-label="Cerrar">✕</button></div>
+      ${b.intro?`<p class="muted r50-intro">${b.intro}</p>`:''}
+      <div class="r50-list">${b.body}</div></div>`;
+    m.addEventListener('click',e=>{
+      if(e.target===m||e.target.closest('.r50-close')){close();return;}
+      const s=e.target.closest('[data-r50s]'),l=e.target.closest('[data-r50e]');
+      if(s){const id=s.dataset.r50s;close();try{openStudentProfile(id);}catch(err){}return;}
+      if(l){const id=l.dataset.r50e;close();try{editLesson(id);}catch(err){}return;}
+    });
+    document.body.appendChild(m);
+    document.addEventListener('keydown',onKey,true);
+    const c=m.querySelector('.r50-close');if(c)c.focus();
+  }
+  window.r50OpenDetail=open;
+
+  /* Clic en las cifras (en fase de captura para no abrir la tarjeta del alumno) */
+  function fire(t,e){
+    let kind,sid=null;
+    if(t.classList.contains('r50-num')){kind=t.dataset.r50;sid=(t.closest('.history-student')||{dataset:{}}).dataset.studentId||null;}
+    else{
+      const sp=t.querySelector('span');kind=LABEL2KIND[(sp?sp.textContent:'').trim()];
+      if(!kind)return false;
+      sid=(typeof selectedStudentHistory!=='undefined'&&selectedStudentHistory)?selectedStudentHistory:null;
+    }
+    if(!kind)return false;
+    e.preventDefault();e.stopPropagation();open(kind,sid);return true;
+  }
+  document.addEventListener('click',e=>{
+    const t=e.target.closest&&e.target.closest('#history .r50-num, #history .summary-stat, #history .profile-stat');
+    if(t)fire(t,e);
+  },true);
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    const t=e.target.closest&&e.target.closest('#history .r50-num, #history .summary-stat.r50-click, #history .profile-stat.r50-click');
+    if(t&&fire(t,e))return;
+  },true);
+
+  /* Marca visual y accesible de lo que se puede pulsar */
+  let busy=false;
+  function decorate(){
+    if(busy)return;busy=true;
+    try{
+      hist.querySelectorAll('.summary-stat,.profile-stat').forEach(el=>{
+        if(el.dataset.r50d)return;
+        const sp=el.querySelector('span');if(!sp||!LABEL2KIND[(sp.textContent||'').trim()])return;
+        el.dataset.r50d='1';el.classList.add('r50-click');el.setAttribute('role','button');el.setAttribute('tabindex','0');
+        el.setAttribute('title','Ver el detalle');
+      });
+      hist.querySelectorAll('.history-student .student-last').forEach(el=>{
+        if(el.dataset.r50d||el.children.length)return;
+        let h=el.innerHTML;
+        h=h.replace(/(\d+) (clases?)/,'<span class="r50-num" data-r50="clases" role="button" tabindex="0" title="Ver las clases">$1 $2</span>')
+           .replace(/(\d+) (faltas?)/,'<span class="r50-num" data-r50="faltas" role="button" tabindex="0" title="Ver las faltas">$1 $2</span>')
+           .replace(/media (\S+)/,'<span class="r50-num" data-r50="media" role="button" tabindex="0" title="Ver las notas">media $1</span>');
+        el.innerHTML=h;el.dataset.r50d='1';
+      });
+    }finally{busy=false;}
+  }
+  new MutationObserver(()=>{if(!busy)decorate();}).observe(hist,{childList:true,subtree:true});
+  decorate();
+})();
+
+/* =====================================================================
+   2) FRASES FRECUENTES PARA LOS COMENTARIOS DE LA CLASE
+   ===================================================================== */
+(function(){
+  const obs=$('obs');if(!obs)return;
+  const all=()=>{
+    const o=(appSettings&&appSettings.quickPhrases&&typeof appSettings.quickPhrases==='object'&&!Array.isArray(appSettings.quickPhrases))?appSettings.quickPhrases:{};
+    return Object.keys(o).filter(k=>o[k]&&typeof o[k].t==='string'&&!o[k].d).map(k=>({id:k,t:o[k].t,g:String(o[k].g||''),u:Number(o[k].u||0)}))
+      .sort((a,b)=>(a.g||'~').localeCompare(b.g||'~','es')||a.u-b.u);
+  };
+  const raw=()=>(appSettings&&appSettings.quickPhrases&&typeof appSettings.quickPhrases==='object'&&!Array.isArray(appSettings.quickPhrases))?appSettings.quickPhrases:{};
+  const newId=()=>{try{return 'ph_'+newRecordId();}catch(e){return 'ph_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}};
+  let uStamp=0;const stamp=()=>{uStamp=Math.max(Date.now(),uStamp+1);return uStamp;};
+  function putMany(changes){ // changes: {id:objOrNull}; null = borrado lógico
+    const cur={...raw()};
+    for(const id of Object.keys(changes)){
+      const v=changes[id];
+      if(v===null)cur[id]={...(cur[id]||{t:''}),d:1,u:stamp()};
+      else cur[id]={t:v.t,g:v.g||'',u:stamp()};
+    }
+    return saveSettings({quickPhrases:cur});
+  }
+
+  /* --- Chips en la pestaña Clase --- */
+  const box=document.createElement('div');box.id='r50Chips';box.className='r50-chips-box';
+  obs.after(box);
+  let group='';
+  function insert(t){
+    let v=obs.value;
+    if(v&&!/\s$/.test(v)){const last=v.trim().slice(-1);v+=/[.!?…:;]/.test(last)?' ':'. ';}
+    obs.value=v+t;obs.dispatchEvent(new Event('input',{bubbles:true}));obs.focus();
+    try{obs.setSelectionRange(obs.value.length,obs.value.length);}catch(e){}
+  }
+  let chipsOpen=false;
+  function drawChips(){
+    const list=all();
+    if(!list.length){box.innerHTML='';box.hidden=true;return;}
+    box.hidden=false;
+    const groups=[...new Set(list.map(p=>p.g||'General'))];
+    if(group&&!groups.includes(group))group='';
+    const shown=list.filter(p=>!group||(p.g||'General')===group);
+    box.innerHTML=`<details class="r50-fold"${chipsOpen?' open':''}><summary>💬 Frases frecuentes (${list.length})</summary>
+      <div class="r50-chips-head"><span class="muted">Toca una frase para añadirla al comentario</span><button type="button" class="r50-link" data-r50a="manage">Editar</button></div>
+      ${groups.length>1?`<div class="r50-pills" role="group" aria-label="Filtrar frases">${['',...groups].map(g=>`<button type="button" class="r50-pill${g===group?' on':''}" data-r50g="${esc(g)}" aria-pressed="${g===group}">${g?esc(g):'Todas'}</button>`).join('')}</div>`:''}
+      <div class="r50-chips">${shown.map(p=>`<button type="button" class="r50-chip" data-r50p="${esc(p.id)}">${esc(p.t)}</button>`).join('')}</div></details>`;
+    const d=box.querySelector('details');if(d)d.addEventListener('toggle',()=>{chipsOpen=d.open;});
+  }
+  box.addEventListener('click',e=>{
+    const p=e.target.closest('[data-r50p]'),g=e.target.closest('[data-r50g]'),a=e.target.closest('[data-r50a]');
+    if(p){const ph=all().find(x=>x.id===p.dataset.r50p);if(ph)insert(ph.t);return;}
+    if(g){group=g.dataset.r50g;drawChips();return;}
+    if(a){try{showView('configCard');const c=$('configCard');if(c)c.classList.remove('collapsed');}catch(err){}
+      setTimeout(()=>{const m=$('r50PhrMgr');if(m){m.scrollIntoView({behavior:'smooth',block:'start'});}},120);}
+  });
+
+  /* --- Gestor en Ajustes --- */
+  const anchor=$('r46Rubricas')||$('rev32Evaluations');
+  if(anchor){
+    const blk=document.createElement('div');blk.className='config-section-block';blk.id='r50PhrMgr';
+    blk.innerHTML=`<h3>💬 Frases frecuentes</h3>
+     <p class="muted">Frases que podrás añadir con un toque al comentario de la clase. Puedes agruparlas (por ejemplo por criterio: Afinación, Sonido…). Se sincronizan entre dispositivos.</p>
+     <div id="r50PhrList"></div>
+     <div class="r50-new"><textarea id="r50NewT" rows="2" placeholder="Nueva frase…"></textarea>
+       <input id="r50NewG" list="r50Groups" placeholder="Grupo (opcional)"><datalist id="r50Groups"></datalist>
+       <button type="button" class="primary" id="r50Add">➕ Añadir frase</button></div>
+     <div class="r50-fromrub"><b>Crear frases a partir de una rúbrica</b>
+       <p class="muted">Toma el descriptor de cada criterio (su primera frase) para los niveles que elijas, y los agrupa por criterio.</p>
+       <select id="r50RubSel" aria-label="Rúbrica"></select>
+       <div id="r50RubLv" class="r50-lvs"></div>
+       <button type="button" class="secondary" id="r50RubGo">Crear frases desde esta rúbrica</button></div>
+     <div id="r50PhrMsg" class="r46-msg" role="status"></div>`;
+    anchor.after(blk);
+    const msg=t=>{$('r50PhrMsg').textContent=t;};
+    function drawMgr(){
+      const list=all();
+      $('r50Groups').innerHTML=[...new Set(['General','Sonido','Afinación','Técnica','Articulación','Interpretación','Postura',...list.map(p=>p.g).filter(Boolean)])].map(g=>`<option value="${esc(g)}">`).join('');
+      $('r50PhrList').innerHTML=list.length?list.map(p=>`<div class="r50-edrow" data-id="${esc(p.id)}">
+        <textarea rows="2" data-f="t" aria-label="Texto de la frase">${esc(p.t)}</textarea>
+        <input data-f="g" list="r50Groups" value="${esc(p.g)}" placeholder="Grupo" aria-label="Grupo">
+        <button type="button" class="danger r46-x" data-r50x="${esc(p.id)}" aria-label="Borrar frase">✕</button></div>`).join(''):'<p class="muted">Todavía no hay frases.</p>';
+    }
+    blk.addEventListener('change',e=>{
+      const row=e.target.closest('.r50-edrow');if(!row)return;
+      const id=row.dataset.id,t=row.querySelector('[data-f=t]').value.trim(),g=row.querySelector('[data-f=g]').value.trim();
+      if(!t){msg('La frase no puede quedar vacía. Para quitarla usa ✕.');drawMgr();return;}
+      if(putMany({[id]:{t,g}})){msg('Frase guardada.');drawChips();}else msg('No se ha podido guardar.');
+    });
+    blk.addEventListener('click',e=>{
+      const x=e.target.closest('[data-r50x]');
+      if(x){const id=x.dataset.r50x;const p=all().find(v=>v.id===id);
+        if(!confirm('¿Borrar esta frase?\n\n'+(p?p.t:'')))return;
+        if(putMany({[id]:null})){msg('Frase borrada.');drawMgr();drawChips();}return;}
+      if(e.target.id==='r50Add'){
+        const t=$('r50NewT').value.trim(),g=$('r50NewG').value.trim();
+        if(!t){msg('Escribe primero la frase.');return;}
+        if(all().some(p=>p.t===t&&p.g===g)){msg('Esa frase ya existe en ese grupo.');return;}
+        if(putMany({[newId()]:{t,g}})){$('r50NewT').value='';msg('Frase añadida.');drawMgr();drawChips();}
+        return;}
+    });
+    /* --- frases a partir de rúbricas --- */
+    const rubs=()=>{try{return window.rubricAPI.allRubrics();}catch(e){return [];}};
+    const rubObj=id=>{try{return window.rubricAPI.getRub(id);}catch(e){return null;}};
+    const firstSentence=t=>{
+      t=String(t||'').replace(/\s+/g,' ').trim();if(!t)return '';
+      const m=t.match(/^.*?[.!?](?=\s|$)/);let r=(m?m[0]:t);
+      if(r.length>160){r=r.slice(0,157).replace(/\s+\S*$/,'')+'…';}
+      return r;
+    };
+    function drawRubSel(){
+      const sel=$('r50RubSel'),old=sel.value,list=rubs();
+      sel.innerHTML=list.map(r=>`<option value="${esc(r.id)}">${esc(r.titulo||r.name||r.id)}</option>`).join('');
+      if(old&&list.some(r=>r.id===old))sel.value=old;
+      drawLv();
+    }
+    function drawLv(){
+      const r=rubObj($('r50RubSel').value);
+      $('r50RubLv').innerHTML=r?(r.niveles||[]).map((n,i)=>`<label class="r50-lv"><input type="checkbox" data-lv="${esc(n)}" ${i===0?'':'checked'}> ${esc(n)}</label>`).join(''):'';
+    }
+    $('r50RubSel').addEventListener('change',drawLv);
+    $('r50RubGo').addEventListener('click',()=>{
+      const r=rubObj($('r50RubSel').value);if(!r){msg('Elige una rúbrica.');return;}
+      const lv=[...$('r50RubLv').querySelectorAll('input:checked')].map(x=>x.dataset.lv);
+      if(!lv.length){msg('Marca al menos un nivel.');return;}
+      const have=new Set(all().map(p=>p.g+'|'+p.t)),ch={};let n=0,dup=0,vacios=0;
+      (r.criterios||[]).forEach(c=>{
+        const g=String(c.corto||c.nombre||'').trim();
+        lv.forEach(l=>{
+          const t=firstSentence(c[l]);
+          if(!t){vacios++;return;}
+          if(have.has(g+'|'+t)){dup++;return;}
+          have.add(g+'|'+t);ch[newId()]={t,g};n++;
+        });
+      });
+      if(!n){msg(dup?'Esas frases ya existen.':'La rúbrica no tiene descriptores para los niveles elegidos.');return;}
+      if(n>40&&!confirm('Se van a crear '+n+' frases. ¿Continuar?'))return;
+      if(putMany(ch)){msg(n+' frases creadas desde «'+(r.titulo||r.name||r.id)+'»'+(dup?' ('+dup+' ya existían)':'')+(vacios?' · '+vacios+' niveles sin descriptor se han omitido':'')+'. Edítalas o bórralas a tu gusto.');drawMgr();drawChips();}
+    });
+    drawRubSel();
+    drawMgr();
+    window.r50RedrawPhrases=()=>{drawMgr();drawRubSel();drawChips();};
+  }
+  drawChips();
+  /* tras sincronizar con la nube pueden llegar frases nuevas */
+  const prevRender=window.render;
+  try{render=function(...a){const r=prevRender.apply(this,a);try{drawChips();if(window.r50RedrawPhrases&&!document.activeElement?.closest?.('#r50PhrMgr'))window.r50RedrawPhrases();}catch(e){}return r;};}catch(e){}
+})();
+
+/* =====================================================================
+   3) DIAGNÓSTICO DE SINCRONIZACIÓN (solo lectura)
+   ===================================================================== */
+(function(){
+  const sb=$('syncBlock');if(!sb)return;
+  const d=document.createElement('details');d.id='r50Diag';d.className='r50-diag';
+  d.innerHTML=`<summary>🩺 Diagnóstico de sincronización</summary>
+   <p class="muted">Comprueba la conexión, la sesión y compara este dispositivo con la nube. <b>Solo lee: no modifica ni sube nada.</b></p>
+   <button type="button" class="secondary" id="r50DiagRun">Ejecutar diagnóstico</button>
+   <div id="r50DiagOut" class="r50-diag-out" role="status" aria-live="polite"></div>
+   <details class="r50-guide"><summary>Prueba guiada con dos dispositivos</summary>
+    <ol>
+     <li><b>Dispositivo A:</b> inicia sesión, pulsa «Sincronizar ahora» y ejecuta este diagnóstico. Anota los números de alumnos y clases.</li>
+     <li><b>Dispositivo B:</b> inicia sesión, sincroniza y ejecuta el diagnóstico. Deben salir los mismos números.</li>
+     <li><b>En A:</b> crea una clase de prueba (o edita una existente) y sincroniza.</li>
+     <li><b>En B:</b> sincroniza. Debe aparecer esa clase. Si no aparece, copia aquí el resultado del diagnóstico.</li>
+     <li><b>En B:</b> cambia una frase frecuente y, sin sincronizar, en A cambia otra distinta. Sincroniza primero A y luego B. Deben quedar los dos cambios en ambos dispositivos.</li>
+     <li><b>Conflicto:</b> en A y B cambia la <i>misma</i> frase de forma distinta y sincroniza A y luego B. La app debe avisar de conflicto y no sobrescribir nada.</li>
+     <li><b>Baja:</b> en A elimina la clase de prueba, sincroniza; en B sincroniza. La clase no debe volver a aparecer.</li>
+     <li>Al terminar, descarga una copia integral en cada dispositivo.</li>
+    </ol></details>`;
+  sb.appendChild(d);
+  const out=$('r50DiagOut');
+  const OK='🟢',WARN='🟠',BAD='🔴';
+  const line=(ic,t)=>`<div class="r50-dl">${ic} ${t}</div>`;
+  async function run(){
+    const rows=[];const push=(ic,t)=>{rows.push(line(ic,t));out.innerHTML=rows.join('');};
+    out.innerHTML='🔄 Comprobando…';rows.length=0;
+    const btn=$('r50DiagRun');btn.disabled=true;
+    try{
+      if(!navigator.onLine)push(BAD,'Sin conexión a Internet en este dispositivo.');
+      else push(OK,'Este dispositivo tiene conexión a Internet.');
+      if(!accessToken&&!refreshToken){push(BAD,'No hay sesión iniciada. Inicia sesión y vuelve a ejecutar el diagnóstico.');return;}
+      /* Sesión y latencia */
+      let t0=performance.now(),r;
+      try{r=await authFetch('/auth/v1/user',{method:'GET'});}catch(e){push(BAD,e&&e.name==='AbortError'?'Supabase no responde (más de 15 s).':'No se puede contactar con Supabase: '+esc(e&&e.message||'error'));return;}
+      let ms=Math.round(performance.now()-t0);
+      if(r.status===401){const ok=await refreshSession();if(ok){push(WARN,'La sesión había caducado y se ha renovado automáticamente.');}else{push(BAD,'La sesión ha caducado. Cierra sesión y vuelve a iniciarla.');return;}}
+      else if(!r.ok){push(BAD,'Supabase respondió HTTP '+r.status+' al comprobar la sesión.');return;}
+      else push(OK,'Sesión válida · respuesta en '+ms+' ms'+(ms>2500?' (conexión lenta)':'')+'.');
+      const jwt=decodeJwt(accessToken)||{};
+      if(jwt.exp){const mins=Math.round((jwt.exp*1000-Date.now())/60000);push(mins>0?OK:WARN,'Token de acceso válido durante unos '+Math.max(mins,0)+' min más; se renueva solo.');}
+      /* Fila en la nube */
+      const id=encodeURIComponent(currentUserId());
+      t0=performance.now();
+      r=await syncRequest('GET',`/rest/v1/${SYNC_TABLE}?select=data,updated_at&user_id=eq.${id}&limit=3`);
+      if(!r.ok){push(BAD,'No se pudo leer la nube: HTTP '+r.status+'.');return;}
+      const text=await r.text();ms=Math.round(performance.now()-t0);
+      let rowsC;try{rowsC=JSON.parse(text);}catch(e){push(BAD,'La respuesta de la nube no es válida.');return;}
+      if(rowsC.length===0){push(WARN,'Todavía no hay datos en la nube para esta cuenta. Pulsa «Sincronizar ahora» para subir los de este dispositivo.');return;}
+      if(rowsC.length>1)push(BAD,'Hay '+rowsC.length+' registros en la nube para esta cuenta (debería haber 1). No sincronices y revisa el centro de control de datos.');
+      const cloud=rowsC[0].data||{};
+      push(OK,'Lectura de la nube correcta · '+Math.round(text.length/1024)+' KB en '+ms+' ms.');
+      if(text.length>4*1024*1024)push(WARN,'El registro en la nube supera los 4 MB. Conviene hacer una copia y valorar cuántas notas de voz se guardan.');
+      const cs=Array.isArray(cloud.students)?cloud.students.length:0,cl=Array.isArray(cloud.lessons)?cloud.lessons.length:0;
+      const same=(cs===students.length&&cl===lessons.length);
+      push(same?OK:WARN,`Nube: ${cs} alumnos · ${cl} clases. Este dispositivo: ${students.length} alumnos · ${lessons.length} clases.`+(same?'':' Las cifras difieren: es normal si hay cambios sin sincronizar.'));
+      /* Estado de cambios */
+      const m=syncMeta(),upd=rowsC[0].updated_at;
+      const cloudNew=upd&&(!m.lastSyncAt||new Date(upd)>new Date(m.lastSyncAt)),localNew=!!m.localDirty;
+      push(cloudNew||localNew?WARN:OK,'Última sincronización de este dispositivo: '+formatSyncDate(m.lastSyncAt)+' · última escritura en la nube: '+formatSyncDate(upd)+'. '+(cloudNew&&localNew?'Hay cambios en ambos lados: sincroniza para fusionarlos.':cloudNew?'Hay cambios nuevos en la nube: sincroniza para recibirlos.':localNew?'Tienes cambios pendientes de subir: sincroniza.':'Todo al día.'));
+      try{const own=cloud.deviceId&&typeof deviceId!=='undefined'&&String(cloud.deviceId)===String(deviceId);if(cloud.deviceId)push(OK,'La última escritura en la nube '+(own?'la hizo este dispositivo.':'la hizo otro dispositivo.'));}catch(e){}
+      /* Versiones y ajustes */
+      const mine=syncPayload().version;
+      if(Number(cloud.version)>Number(mine))push(WARN,'La nube tiene un formato más nuevo ('+cloud.version+') que esta app ('+mine+'). Actualiza la app en este dispositivo antes de sincronizar.');
+      else push(OK,'Formato de datos compatible (nube '+(cloud.version||'?')+', app '+mine+').');
+      const ck=Object.keys(cloud.appSettings||{}),lk=Object.keys(appSettings||{});
+      const soloNube=ck.filter(k=>!lk.includes(k)),soloAqui=lk.filter(k=>!ck.includes(k));
+      push(soloNube.length?WARN:OK,'Ajustes sincronizados: '+ck.length+' en la nube'+(soloNube.length?'; la nube tiene ajustes que este dispositivo no tiene ('+esc(soloNube.join(', '))+'): se incorporarán al sincronizar, o provienen de una versión distinta.':'.'));
+      if(soloAqui.length)push(WARN,'Ajustes de este dispositivo aún no subidos: '+esc(soloAqui.join(', '))+'.');
+      const tomb=(cloud.deletedLessonIds||[]).length,tombS=(cloud.deletedStudentKeys||[]).length;
+      push(OK,`Eliminaciones registradas en la nube: ${tomb} clases · ${tombS} alumnos.`);
+      const bad=(cloud.lessons||[]).filter(x=>!x||!x.id).length;
+      if(bad)push(BAD,bad+' clases en la nube no tienen identificador.');
+      const dup=(()=>{const s=new Set();let n=0;(cloud.lessons||[]).forEach(x=>{if(!x)return;const k=String(x.id);if(s.has(k))n++;s.add(k);});return n;})();
+      if(dup)push(BAD,dup+' clases duplicadas (mismo identificador) en la nube.');
+      if(!bad&&!dup)push(OK,'Integridad básica de las clases en la nube correcta.');
+      push(OK,'Diagnóstico terminado. No se ha modificado ningún dato.');
+    }catch(e){
+      rows.push(line(BAD,'Error inesperado: '+esc(e&&e.message||e)));out.innerHTML=rows.join('');
+    }finally{btn.disabled=false;}
+  }
+  $('r50DiagRun').addEventListener('click',run);
+})();
+})();
+</script>
+<script id="rev51-extra">
+/* REV51 · Texto «Redactado» para el boletín del trimestre a partir de frases por criterio y nivel */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const API=window.rubricAPI;if(!API)return;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function saveSettings(patch){
+  const prev=appSettings,meta=localStorage.getItem(SETTINGS_META_KEY);
+  try{
+    const next={...appSettings,...patch};
+    localStorage.setItem(SETK,JSON.stringify(next));appSettings=next;
+    markSettingsUpdated();recordSyncChange('settings','updated');markLocalSyncDirty();
+    return true;
+  }catch(e){
+    appSettings=prev;
+    try{localStorage.setItem(SETK,JSON.stringify(prev));if(meta===null)localStorage.removeItem(SETTINGS_META_KEY);else localStorage.setItem(SETTINGS_META_KEY,meta);}catch(_){}
+    return false;
+  }
+}
+
+/* ---------- Frases originales (rúbricas oficiales). Cada criterio: [Sobresaliente, Notable, Suficiente, Insuficiente]
+   o = lo que se observa (empieza por un verbo en 3.ª persona, para poder encadenarlo) · t = qué trabajar (infinitivo) ---------- */
+const P1=[{o:'Mantiene una posición correcta y ejecuta con relajación y naturalidad, coordinando bien los movimientos.'},
+ {o:'Mantiene una buena posición y un buen control corporal, y en general toca con relajación y naturalidad.'},
+ {o:'Mantiene una posición correcta, pero con tensión que le impide tocar con relajación y naturalidad.',t:'Trabajar la relajación al tocar, localizando dónde aparece la tensión.'},
+ {o:'No controla la posición del instrumento respecto al cuerpo y tiene dificultades importantes de control corporal.',t:'Trabajar la colocación del instrumento y del cuerpo y el control corporal al tocar.'}];
+const P2=[{o:'Domina la técnica de su nivel y la aplica de forma autónoma para resolver los pasajes, con seguridad en digitación, mecanismo, articulaciones y ritmo.'},
+ {o:'Realiza con solvencia la técnica de su nivel y controla bien digitación, mecanismo, articulaciones y ritmo.'},
+ {o:'Tiene una solvencia técnica limitada, con dificultades en algunas tonalidades, velocidades, digitaciones, articulaciones o ritmo.',t:'Trabajar las articulaciones y el ritmo en las tonalidades que le cuestan, subiendo la velocidad poco a poco.'},
+ {o:'No realiza con solvencia la técnica de su nivel y tiene dificultades importantes en digitación, mecanismo, articulación y ritmo.',t:'Volver a las bases: digitación, mecanismo, articulación y ritmo, despacio.'}];
+const P3EE=[{o:'Interpreta con gran expresividad y comunicación, y aplica de forma autónoma los recursos interpretativos y los criterios de estilo.'},
+ {o:'Interpreta de forma expresiva y comunicativa y aplica bien los recursos y criterios de estilo.'},
+ {o:'Interpreta correctamente, pero con limitaciones en expresividad, comunicación o uso de los recursos de estilo.',t:'Trabajar la expresividad: marcar las frases, la dinámica y el carácter de cada pasaje.'},
+ {o:'No consigue una interpretación expresiva ni comunicativa y no aplica adecuadamente los criterios de estilo.',t:'Trabajar el carácter, las frases y el estilo de la obra.'}];
+const P3EP=[{o:'Interpreta con gran expresividad y comunicación, con criterios de estilo propios, y usa el vibrato más adecuado para enriquecer el sonido y el fraseo.'},
+ {o:'Interpreta de forma expresiva y comunicativa y controla el vibrato, adaptándolo habitualmente a la interpretación.'},
+ {o:'Interpreta correctamente, pero con limitaciones en expresividad o en el uso del vibrato, que controla de forma básica.',t:'Trabajar la expresividad y el control del vibrato al servicio de la frase.'},
+ {o:'No consigue una interpretación expresiva ni comunicativa y no controla adecuadamente el vibrato.',t:'Trabajar el carácter de la obra y el control del vibrato.'}];
+const P4=[{o:'Produce un sonido claro, homogéneo y adecuado al estilo, controla la afinación y usa con seguridad las posibilidades del instrumento.'},
+ {o:'Produce un sonido claro y homogéneo y controla la afinación habitualmente.'},
+ {o:'Va ganando homogeneidad en el sonido, pero la afinación es todavía irregular.',t:'Trabajar la igualdad del sonido y el control de la afinación.'},
+ {o:'No produce un sonido limpio ni rico y no controla adecuadamente la afinación.',t:'Trabajar la calidad del sonido y el control de la afinación.'}];
+const P5EE=[{o:'Domina los estudios y el repertorio de su nivel, aplica de forma autónoma lo aprendido y resuelve las dificultades técnicas e interpretativas.'},
+ {o:'Domina los estudios, aplica bien sus recursos en el repertorio y resuelve habitualmente las dificultades.'},
+ {o:'Ha alcanzado los contenidos fundamentales, pero necesita apoyo para resolver dificultades técnicas e interpretativas.',t:'Trabajar con más autonomía en casa: identificar la dificultad y resolverla antes de la clase.'},
+ {o:'No domina los estudios necesarios ni ha alcanzado el repertorio programado y necesita ayuda constante para resolver dificultades.',t:'Asentar los estudios y el repertorio programados, estudiándolos por partes.'}];
+const P5EP=[{o:'Domina los estudios y el repertorio, estudia y resuelve de forma autónoma los problemas técnicos e interpretativos y aplica los conocimientos con criterio.'},
+ {o:'Domina los estudios y el repertorio y resuelve habitualmente de forma autónoma las dificultades técnicas e interpretativas.'},
+ {o:'Ha alcanzado los contenidos fundamentales, pero necesita apoyo para resolver determinadas dificultades y organizar el estudio.',t:'Trabajar la organización del estudio y la resolución autónoma de las dificultades.'},
+ {o:'No domina los estudios ni el repertorio programado y necesita ayuda constante para resolver los problemas técnicos e interpretativos.',t:'Asentar los estudios y el repertorio programados, estudiándolos por partes y organizando el estudio.'}];
+const P6=[{o:'Memoriza obras completas y las interpreta con seguridad, fluidez y buen nivel interpretativo.'},
+ {o:'Memoriza partes o movimientos de obras y los interpreta con seguridad y fluidez.'},
+ {o:'Memoriza pequeñas piezas y fragmentos adaptados a su nivel.',t:'Ampliar la memorización a fragmentos más largos de las obras.'},
+ {o:'No consigue memorizar adecuadamente los fragmentos correspondientes a su nivel.',t:'Memorizar fragmentos cortos de las obras, empezando por los más sencillos.'}];
+const DEF={EE:[P1,P2,P3EE,P4,P5EE,P6],EP:[P1,P2,P3EP,P4,P5EP,P6]};
+
+/* ---------- Utilidades ---------- */
+const firstSentence=t=>{
+  t=String(t||'').replace(/\s+/g,' ').trim();if(!t)return '';
+  const m=t.match(/^.*?[.!?](?=\s|$)/);let r=m?m[0]:t;
+  if(r.length>160)r=r.slice(0,157).replace(/\s+\S*$/,'')+'…';
+  return r;
+};
+const stripDot=t=>String(t||'').trim().replace(/[.\s]+$/,'');
+const lc=t=>t?t.charAt(0).toLowerCase()+t.slice(1):t;
+const ov=()=>(appSettings&&appSettings.fraseBoletin&&typeof appSettings.fraseBoletin==='object'&&!Array.isArray(appSettings.fraseBoletin))?appSettings.fraseBoletin:{};
+const key=(rid,n,i,k)=>rid+'|'+n+'|'+i+'|'+k;
+function defPhrase(R,n,i,k){
+  const d=DEF[R.id];
+  if(R.oficial&&d&&d[n-1]&&d[n-1][i])return (d[n-1][i][k]||'');
+  if(k==='t')return '';
+  const c=(R.criterios||[])[n-1];
+  return c?firstSentence(c[R.niveles[i]]):'';
+}
+function phrase(R,n,i,k){
+  const o=ov()[key(R.id,n,i,k)];
+  if(o&&typeof o.t==='string'&&o.t.trim())return o.t.trim();
+  return defPhrase(R,n,i,k);
+}
+const minIdx=R=>{const i=R.niveles.indexOf(R.min);return i<0?R.niveles.length-1:i;};
+const clsOf=(R,i)=>i<minIdx(R)?'strong':(i===minIdx(R)?'pass':'fail');
+function firstName(s){
+  if(!s)return 'El alumno';
+  if(s.firstName&&String(s.firstName).trim())return String(s.firstName).trim();
+  const n=String(s.name||'').trim();if(!n)return 'El alumno';
+  return n.includes(',')?n.split(',')[1].trim().split(/\s+/)[0]:n.split(/\s+/)[0];
+}
+
+/* ---------- Composición ---------- */
+const CONN_A=['También ','Además, ','Asimismo, ','Por otra parte, '];
+const CONN_B=['Además, ','Por otra parte, ','También '];
+const CONN_T=['por lo que conviene ','así que conviene ','de modo que conviene '];
+function items(ctx){
+  const R=ctx.fc.rub,over=ctx.over||{};
+  return ctx.fc.rows.filter(r=>r.count>0&&r.nivel).map(r=>{
+    const nivel=over[r.n]&&R.niveles.includes(over[r.n])?over[r.n]:r.nivel;
+    const i=R.niveles.indexOf(nivel);
+    return {n:r.n,peso:r.peso,corto:r.corto,nivel,i,cls:clsOf(R,i),o:phrase(R,r.n,i,'o'),t:clsOf(R,i)==='strong'?'':phrase(R,r.n,i,'t'),useO:true,useT:true};
+  });
+}
+function build(its,name){
+  const A=its.filter(x=>x.cls==='strong'&&x.useO&&x.o),B=its.filter(x=>x.cls!=='strong'&&x.useO&&x.o);
+  const out=[];
+  if(A.length){
+    out.push(A.map((x,k)=>(k===0?name+' '+lc(x.o):CONN_A[(k-1)%CONN_A.length]+lc(x.o))).join(' '));
+  }
+  if(B.length){
+    out.push(B.map((x,k)=>{
+      const pre=k===0?(A.length?'Sin embargo, ':name+' '):CONN_B[(k-1)%CONN_B.length];
+      const tail=(x.useT&&x.t)?', '+CONN_T[k%CONN_T.length]+lc(stripDot(x.t)):'';
+      return pre+lc(stripDot(x.o))+tail+'.';
+    }).join(' '));
+  }
+  return out.join('\n\n');
+}
+window.r51Compose=function(ctx,conNota,limit){
+  const name=firstName(ctx.s),its=items(ctx);
+  ctx.dropped=[];
+  if(!its.length)return '';
+  const nota=(conNota&&ctx.res&&ctx.res.final!=null)?('\n\n'+'Calificación del '+['1.er','2.º','3.er'][ctx.idx]+' trimestre: '+(Math.round(ctx.res.final*10)/10).toFixed(1).replace('.',',')+'.'):'';
+  const lim=Number(limit)||0;
+  let txt=build(its,name);
+  const fits=()=>!lim||(txt+nota).length<=lim;
+  /* 1) quitar «qué trabajar», empezando por el último criterio */
+  for(let k=its.length-1;k>=0&&!fits();k--){
+    if(its[k].cls!=='strong'&&its[k].useT&&its[k].t){its[k].useT=false;ctx.dropped.push('qué trabajar de '+its[k].corto);txt=build(its,name);}
+  }
+  /* 2) quitar criterios sobresalientes/notables, los de menor peso primero */
+  const strong=its.filter(x=>x.cls==='strong').sort((a,b)=>a.peso-b.peso);
+  for(const x of strong){
+    if(fits())break;
+    if(its.filter(y=>y.useO&&y.o).length<=1)break;
+    x.useO=false;ctx.dropped.push(x.corto);txt=build(its,name);
+  }
+  /* 3) quitar los mejorables de menor peso, sin vaciar el texto */
+  const weak=its.filter(x=>x.cls!=='strong').sort((a,b)=>a.peso-b.peso);
+  for(const x of weak){
+    if(fits())break;
+    if(its.filter(y=>y.useO&&y.o).length<=1)break;
+    x.useO=false;ctx.dropped.push(x.corto);txt=build(its,name);
+  }
+  return txt+nota;
+};
+
+/* ---------- Panel de niveles en el boletín ---------- */
+window.r51Panel=function(bol,regen){
+  const host=$('r46Bol');if(!host)return;
+  let p=$('r51Lv');
+  if(!p){
+    p=document.createElement('div');p.id='r51Lv';p.className='r51-lv';
+    const ta=$('r46BolText');ta.parentNode.insertBefore(p,ta);
+    p.addEventListener('change',e=>{
+      const s=e.target.closest('select[data-n]');if(!s||!bol.ctx)return;
+      if(bol.dirty&&!confirm('Has editado el texto. Si cambias un nivel se perderán tus cambios. ¿Continuar?')){window.r51Panel(bol,regen);return;}
+      bol.ctx.over=bol.ctx.over||{};
+      const auto=s.dataset.auto;
+      if(s.value===auto)delete bol.ctx.over[s.dataset.n];else bol.ctx.over[s.dataset.n]=s.value;
+      regen();
+    });
+  }
+  if(bol.mode!=='red'||!bol.ctx){p.hidden=true;p.innerHTML='';return;}
+  const R=bol.ctx.fc.rub,over=bol.ctx.over||{};
+  const rows=bol.ctx.fc.rows.filter(r=>r.count>0&&r.nivel);
+  p.hidden=false;
+  p.innerHTML=`<div class="muted r51-hint">Nivel de cada criterio según la media del periodo. Puedes cambiarlo si no refleja lo que piensas del alumno; el texto se rehace.</div>`+
+    rows.map(r=>`<label class="r51-row"><span>${esc(r.corto)}${over[r.n]?' <b title="Cambiado a mano">✎</b>':''}</span><select data-n="${r.n}" data-auto="${esc(r.nivel)}" aria-label="Nivel de ${esc(r.corto)}">${R.niveles.map(l=>`<option${l===(over[r.n]||r.nivel)?' selected':''}>${esc(l)}</option>`).join('')}</select></label>`).join('')+
+    `<div class="muted r51-note" id="r51Dropped" role="status">${(bol.ctx.dropped||[]).length?'Para ajustarse al límite de caracteres se han quitado: '+esc(bol.ctx.dropped.join(', '))+'.':''}</div>`;
+};
+
+/* ---------- Gestor de frases en Ajustes ---------- */
+(function(){
+  const anchor=$('r50PhrMgr')||$('r46Rubricas')||$('rev32Evaluations');if(!anchor)return;
+  const blk=document.createElement('div');blk.className='config-section-block';blk.id='r51FrMgr';
+  blk.innerHTML=`<h3>✍️ Frases del boletín redactado</h3>
+   <p class="muted">Con la versión «Redactado» del informe trimestral, la app elige la frase de cada criterio según su nivel y las encadena en un texto. Aquí puedes corregirlas. Para que se encadenen bien: las frases de «Lo que observo» empiezan por un verbo en tercera persona («Mantiene…», «Tiene…») y las de «Qué trabajar» por un infinitivo («Trabajar…»). Evita palabras que cambien según el género. Si dejas una frase vacía, se usa la original.</p>
+   <label for="r51Rub">Rúbrica</label><select id="r51Rub"></select>
+   <div id="r51Body"></div>
+   <div class="r46-actions"><button type="button" class="secondary" id="r51Reset">Restaurar las frases originales de esta rúbrica</button></div>
+   <div id="r51Msg" class="r46-msg" role="status"></div>`;
+  anchor.after(blk);
+  const msg=t=>{$('r51Msg').textContent=t;};
+  const rubs=()=>{try{return API.allRubrics();}catch(e){return [];}};
+  const rub=()=>{try{return API.getRub($('r51Rub').value);}catch(e){return null;}};
+  function drawSel(){
+    const sel=$('r51Rub'),old=sel.value,list=rubs();
+    sel.innerHTML=list.map(r=>`<option value="${esc(r.id)}">${esc(r.titulo||r.id)}</option>`).join('');
+    if(old&&list.some(r=>r.id===old))sel.value=old;
+    drawBody();
+  }
+  function drawBody(){
+    const R=rub();if(!R){$('r51Body').innerHTML='';return;}
+    const mi=minIdx(R);
+    $('r51Body').innerHTML=(R.criterios||[]).map(c=>`<fieldset class="r51-crit"><legend>${c.n}. ${esc(R.oficial?c.nombre:(c.nombre||c.corto))}</legend>`+
+      R.niveles.map((l,i)=>{
+        const weak=i>=mi;
+        const o=phrase(R,c.n,i,'o'),t=phrase(R,c.n,i,'t');
+        const mod=k=>ov()[key(R.id,c.n,i,k)]&&String(ov()[key(R.id,c.n,i,k)].t||'').trim()?' <b title="Modificada por ti">✎</b>':'';
+        return `<div class="r51-lvl"><div class="r51-lname">${esc(l)}</div>
+          <label>${weak?'Lo que observo':'Frase'}${mod('o')}<textarea rows="2" data-k="o" data-n="${c.n}" data-i="${i}">${esc(o)}</textarea></label>
+          ${weak?`<label>Qué trabajar${mod('t')}<textarea rows="2" data-k="t" data-n="${c.n}" data-i="${i}">${esc(t)}</textarea></label>`:''}</div>`;
+      }).join('')+`</fieldset>`).join('');
+  }
+  function put(changes){
+    const cur={...ov()};const u=Math.max(Date.now(),(put.u||0)+1);put.u=u;
+    for(const k of Object.keys(changes))cur[k]={t:changes[k],u};
+    return saveSettings({fraseBoletin:cur});
+  }
+  blk.addEventListener('change',e=>{
+    const ta=e.target.closest('textarea[data-k]');if(!ta)return;
+    const R=rub();if(!R)return;
+    const n=Number(ta.dataset.n),i=Number(ta.dataset.i),k=ta.dataset.k;
+    const v=ta.value.trim();
+    const d=defPhrase(R,n,i,k);
+    if(v===d||v==='')put({[key(R.id,n,i,k)]:''});else put({[key(R.id,n,i,k)]:v});
+    msg(v===''||v===d?'Frase restaurada a la original.':'Frase guardada.');
+    drawBody();
+  });
+  $('r51Rub').addEventListener('change',drawBody);
+  $('r51Reset').addEventListener('click',()=>{
+    const R=rub();if(!R)return;
+    const pref=R.id+'|',ch={};
+    Object.keys(ov()).forEach(k=>{if(k.startsWith(pref)&&String(ov()[k].t||'').trim())ch[k]='';});
+    if(!Object.keys(ch).length){msg('No hay frases modificadas en esta rúbrica.');return;}
+    if(!confirm('Se restaurarán '+Object.keys(ch).length+' frases a su texto original. ¿Continuar?'))return;
+    if(put(ch)){msg(Object.keys(ch).length+' frases restauradas.');drawBody();}
+  });
+  drawSel();
+  const pr=window.render;
+  try{render=function(...a){const r=pr.apply(this,a);try{if(!document.activeElement||!document.activeElement.closest||!document.activeElement.closest('#r51FrMgr'))drawSel();}catch(e){}return r;};}catch(e){}
+})();
+})();
+</script>
+<script id="rev52-extra">
+/* REV52 · Informe de sincronización claro con historial · varios emails y teléfonos por alumno */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* =====================================================================
+   1) INFORME DE SINCRONIZACIÓN CLARO + HISTORIAL (solo presentación)
+   ===================================================================== */
+(function(){
+  const sb=$('syncBlock');if(!sb)return;
+  const HK='oboeSyncHistoryV1',NK='oboeSyncShowNamesV1',MAX=10;
+  const showNames=()=>{try{return localStorage.getItem(NK)!=='0';}catch(e){return true;}};
+  const hist=()=>{try{const h=JSON.parse(localStorage.getItem(HK)||'[]');return Array.isArray(h)?h:[];}catch(e){return [];}};
+  const saveHist=h=>{try{localStorage.setItem(HK,JSON.stringify(h.slice(0,MAX)));}catch(e){}};
+  const dm=iso=>{const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+'/'+m[2]:String(iso||'sin fecha');};
+
+  /* Convierte las líneas técnicas del informe verificado en grupos legibles */
+  function parse(entries){
+    const g={al:{add:[],mod:[],del:[]},cl:{add:[],mod:[],del:[]},ajustes:[],otros:[],elim:0};
+    for(const e of (entries||[])){
+      let m;
+      if((m=e.match(/^~ Configuración: (.*)$/))){if(!g.ajustes.includes(m[1]))g.ajustes.push(m[1]);continue;}
+      if(e==='~ Curso académico activo'){g.ajustes.push('curso académico activo');continue;}
+      if((m=e.match(/^~ (\d+) nuevas marcas de eliminación/))){g.elim+=Number(m[1]);continue;}
+      m=e.match(/^([+−~]) (.+?) — (.+)$/);
+      if(!m){if(e.startsWith('~ ')){const t=e.slice(2);if(!g.otros.includes(t))g.otros.push(t);}continue;}
+      const kind=m[1]==='+'?'add':m[1]==='−'?'del':'mod',title=m[2],det=m[3];
+      const lm=title.match(/^(\d{4}-\d{2}-\d{2}|Sin fecha) · (.*?)(?: · (.*))?$/);
+      if(lm){
+        const it={s:lm[2],d:lm[1]==='Sin fecha'?'':lm[1]};
+        if(kind==='mod')it.f=det==='datos modificados'?'':det;
+        g.cl[kind].push(it);
+      }else{
+        const it={s:title};if(kind==='mod')it.f=det==='datos modificados'?'':det;
+        g.al[kind].push(it);
+      }
+    }
+    return g;
+  }
+  const count=g=>g.al.add.length+g.al.mod.length+g.al.del.length+g.cl.add.length+g.cl.mod.length+g.cl.del.length+g.ajustes.length+g.otros.length+(g.elim?1:0);
+
+  function lines(g,names){
+    const out=[];
+    const cap=(arr,fn)=>{const L=arr.slice(0,8).map(fn);if(arr.length>8)L.push('y '+(arr.length-8)+' más');return L.join(', ');};
+    const cl=(it,withF)=>{
+      const who=names?it.s:'alumno';
+      return (names?who+(it.d?' ('+dm(it.d)+')':''):'clase'+(it.d?' del '+dm(it.d):''))+(withF&&it.f?' — '+it.f:'');
+    };
+    const al=(it,withF)=>(names?it.s:'alumno')+(withF&&it.f?' — '+it.f:'');
+    const plural=(n,one,many)=>n+' '+(n===1?one:many);
+    if(g.cl.add.length)out.push(plural(g.cl.add.length,'clase nueva','clases nuevas')+': '+cap(g.cl.add.sort((a,b)=>a.d.localeCompare(b.d)),x=>cl(x)));
+    if(g.cl.mod.length)out.push(plural(g.cl.mod.length,'clase modificada','clases modificadas')+': '+cap(g.cl.mod.sort((a,b)=>a.d.localeCompare(b.d)),x=>cl(x,true)));
+    if(g.cl.del.length)out.push(plural(g.cl.del.length,'clase eliminada','clases eliminadas')+': '+cap(g.cl.del,x=>cl(x)));
+    if(g.al.add.length)out.push(plural(g.al.add.length,'alumno nuevo','alumnos nuevos')+': '+cap(g.al.add,x=>al(x)));
+    if(g.al.mod.length)out.push(plural(g.al.mod.length,'ficha de alumno modificada','fichas de alumno modificadas')+': '+cap(g.al.mod,x=>al(x,true)));
+    if(g.al.del.length)out.push(plural(g.al.del.length,'alumno dado de baja','alumnos dados de baja')+': '+cap(g.al.del,x=>al(x)));
+    if(g.ajustes.length)out.push('Ajustes: '+cap(g.ajustes,x=>x));
+    if(g.otros.length)out.push('Otros datos: '+cap(g.otros,x=>x));
+    if(g.elim)out.push('Eliminaciones confirmadas: '+g.elim);
+    return out;
+  }
+  const hhmm=iso=>{try{return new Date(iso).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});}catch(e){return '';}};
+  const full=iso=>{try{return new Date(iso).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'});}catch(e){return '';}};
+
+  function reportHTML(h,compact){
+    if(!h)return '<p class="muted">Todavía no hay ninguna sincronización registrada en este dispositivo.</p>';
+    const names=showNames();
+    if(!h.ok){
+      return `<div class="r52-card r52-bad"><div class="r52-title">⚠️ No se ha sincronizado · ${esc(compact?full(h.at):hhmm(h.at))}</div>
+        <p>${esc(h.msg||'La sincronización no se ha completado.')}</p>
+        <p><b>Tus datos de este dispositivo siguen intactos.</b> Qué hacer: vuelve a sincronizar; si se repite, ejecuta el diagnóstico de sincronización de más abajo.</p></div>`;
+    }
+    const up=lines(h.up,names),down=lines(h.down,names);
+    if(!up.length&&!down.length)return `<div class="r52-card r52-ok"><div class="r52-title">✅ Todo sincronizado · ${esc(compact?full(h.at):hhmm(h.at))}</div><p>Este dispositivo y la nube ya eran iguales. No había nada que subir ni que bajar.</p></div>`;
+    return `<div class="r52-card r52-ok"><div class="r52-title">✅ Sincronizado correctamente · ${esc(compact?full(h.at):hhmm(h.at))}</div>
+      <p class="muted">La nube y este dispositivo ya tienen lo mismo.</p>
+      <div class="r52-sec"><b>⬆ Subido desde este dispositivo</b>${up.length?'<ul>'+up.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>':'<p class="muted">Nada nuevo.</p>'}</div>
+      <div class="r52-sec"><b>⬇ Bajado a este dispositivo</b> <span class="muted">(hecho en otro)</span>${down.length?'<ul>'+down.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>':'<p class="muted">Nada nuevo.</p>'}</div></div>`;
+  }
+  function shortText(h){
+    if(!h.ok)return '⚠️ No se ha sincronizado.';
+    const a=count(h.up),b=count(h.down);
+    if(!a&&!b)return '✅ Todo sincronizado. No había nada que subir ni que bajar.';
+    return `✅ Sincronizado correctamente. Subido: ${a} ${a===1?'cambio':'cambios'} · Bajado: ${b} ${b===1?'cambio':'cambios'}. Detalle más abajo.`;
+  }
+
+  /* ---- Contenedor en el panel de sincronización ---- */
+  const box=document.createElement('div');box.id='r52Sync';box.className='r52-sync';
+  box.innerHTML=`<h4>Informe de la última sincronización</h4><div id="r52Last"></div>
+   <label class="r52-names"><input type="checkbox" id="r52Names"> Mostrar nombres de alumnos en el informe</label>
+   <details id="r52Hist"><summary>Historial de sincronizaciones (este dispositivo)</summary><div id="r52HistList"></div></details>
+   <details id="r52Tech"><summary>Para revisar con más detalle</summary><p class="muted">Informe técnico de la comprobación: nombres de registros y campos afectados, y datos de auditoría.</p><div id="r52TechBody"></div></details>`;
+  const anchor=$('syncActions');
+  if(anchor)anchor.after(box);else sb.appendChild(box);
+  $('r52Names').checked=showNames();
+  const tech=$('rev29SyncDetails');if(tech)$('r52TechBody').appendChild(tech);
+
+  function draw(){
+    const h=hist();
+    $('r52Last').innerHTML=reportHTML(h[0],false);
+    $('r52HistList').innerHTML=h.length?h.map(x=>`<details class="r52-hi"><summary>${esc(full(x.at))} · ${x.ok?(count(x.up)+count(x.down)?'con cambios':'sin cambios'):'⚠️ no completada'}</summary>${reportHTML(x,true)}</details>`).join(''):'<p class="muted">Aún no hay historial.</p>';
+  }
+  $('r52Names').addEventListener('change',()=>{try{localStorage.setItem(NK,$('r52Names').checked?'1':'0');}catch(e){}draw();});
+
+  /* ---- Ganchos: el informe técnico existente alimenta al nuevo ---- */
+  const prevDetail=window.__showDetailedSyncV29;
+  window.__showDetailedSyncV29=function(r){
+    if(typeof prevDetail==='function')prevDetail.apply(this,arguments);
+    try{
+      if(r&&r.outgoing&&r.incoming){
+        const h=hist();
+        const entry={at:r.at||new Date().toISOString(),ok:true,up:parse(r.outgoing.entries),down:parse(r.incoming.entries)};
+        window.__r52Last=entry;
+        /* evita duplicar la misma operación si el panel se redibuja */
+        if(!h.length||h[0].at!==entry.at){h.unshift(entry);saveHist(h);}
+        draw();
+      }
+    }catch(e){console.warn('Informe claro:',e);}
+  };
+  const prevMsg=window.syncMsg;
+  if(typeof prevMsg==='function'){
+    window.syncMsg=syncMsg=function(t){
+      try{
+        if(typeof t==='string'&&t.startsWith('✅ SINCRONIZACIÓN COMPLETADA')&&window.__r52Last){
+          const extra=t.split('\n').filter(l=>l.startsWith('⚠️'));
+          t=shortText(window.__r52Last)+(extra.length?'\n'+extra.join('\n'):'');
+        }else if(typeof t==='string'&&t.startsWith('❌')){
+          const b=$('syncBtn');
+          if(b&&b.disabled){ /* error durante una sincronización (no de inicio de sesión) */
+            const msg=t.replace(/^❌\s*/,'').split('\nSe conservan')[0].trim();
+            const h=hist();h.unshift({at:new Date().toISOString(),ok:false,msg});saveHist(h);draw();
+          }
+        }
+      }catch(e){}
+      return prevMsg.call(this,t);
+    };
+  }
+  draw();
+})();
+
+/* =====================================================================
+   2) VARIOS EMAILS Y TELÉFONOS POR ALUMNO, CON ETIQUETA
+   ===================================================================== */
+(function(){
+  const LABELS=['Alumno/a','Madre','Padre','Tutor/a','Otro'];
+  const clean=x=>String(x??'').trim();
+  const lowEq=(a,b)=>clean(a).toLowerCase()===clean(b).toLowerCase();
+  const digits=p=>clean(p).replace(/[^\d]/g,'');
+  /* La lista efectiva incluye el campo antiguo (email/phone) si otro dispositivo lo cambió */
+  function getEmails(s){
+    const a=Array.isArray(s.emails)?s.emails.filter(x=>x&&clean(x.e)).map(x=>({e:clean(x.e),l:clean(x.l),n:clean(x.n)})):[];
+    const leg=clean(s.email);
+    if(leg&&!a.some(x=>lowEq(x.e,leg)))a.unshift({e:leg,l:'',n:''});
+    return a;
+  }
+  function getPhones(s){
+    const a=Array.isArray(s.phones)?s.phones.filter(x=>x&&clean(x.p)).map(x=>({p:clean(x.p),l:clean(x.l),n:clean(x.n)})):[];
+    const leg=clean(s.phone);
+    if(leg&&!a.some(x=>digits(x.p)===digits(leg)))a.unshift({p:leg,l:'',n:''});
+    return a;
+  }
+  window.r52Emails=getEmails;window.r52Phones=getPhones;
+  const lab=x=>(x.l||'')+(x.n?(x.l?' (':'')+x.n+(x.l?')':''):'');
+
+  /* --- Cómo se muestran en la ficha --- */
+  const ph=p=>{try{return phoneHref(p);}catch(e){return clean(p).replace(/[^\d+]/g,'');}};
+  const contactBlock=function(s){
+    const em=getEmails(s),pl=getPhones(s);
+    if(!em.length&&!pl.length)return '<div class="profile-empty r52-contact">Sin datos de contacto.</div>';
+    const row=(ic,x,main,link)=>`<div class="r52-crow"><span class="r52-clab">${esc(lab(x)||'Sin etiqueta')}</span><span>${ic} ${link}${main?' <span class="r52-main">principal</span>':''}</span></div>`;
+    return `<div class="profile-contact r52-contact">`+
+      pl.map(x=>row('📱',x,false,`<a href="tel:${esc(ph(x.p))}">${esc(x.p)}</a>`)).join('')+
+      em.map((x,i)=>row('✉️',x,i===0&&em.length>1,`<a href="mailto:${esc(x.e)}">${esc(x.e)}</a>`)).join('')+`</div>`;
+  };
+  window.r52ContactHTML=contactBlock;
+  /* contactHTML es privado de otro bloque: se sustituye el bloque ya dibujado en la ficha */
+  let curId=null;
+  function decorate(){
+    const body=$('studentProfileBody');if(!body||$('r52Ced'))return;
+    const el=body.querySelector('.profile-block > h3 + .profile-contact:not(.r52-contact), .profile-block > h3 + .profile-empty:not(.r52-contact)');
+    if(!el)return;
+    const s=students.find(x=>String(x.id)===String(curId));if(!s)return;
+    el.outerHTML=contactBlock(s);
+  }
+  const prevOpen=window.openStudentProfile;
+  if(typeof prevOpen==='function')window.openStudentProfile=function(id){curId=id;return prevOpen.apply(this,arguments);};
+
+  /* --- Editor en la ficha --- */
+  let editId=null;
+  const prevEdit=window.editStudentProfile;
+  if(typeof prevEdit==='function')window.editStudentProfile=function(id){editId=id;curId=id;return prevEdit.apply(this,arguments);};
+  const rowHTML=(kind,x)=>`<div class="r52-erow" data-k="${kind}">
+    <select data-f="l" aria-label="A quién corresponde">${LABELS.map(L=>`<option${L===x.l?' selected':''}>${esc(L)}</option>`).join('')}${x.l&&!LABELS.includes(x.l)?`<option selected>${esc(x.l)}</option>`:''}${x.l?'':'<option value="" selected>Sin etiqueta</option>'}</select>
+    <input data-f="n" placeholder="Nombre (opcional)" value="${esc(x.n||'')}" aria-label="Nombre">
+    <input data-f="v" type="${kind==='e'?'email':'tel'}" inputmode="${kind==='e'?'email':'tel'}" placeholder="${kind==='e'?'correo@ejemplo.com':'600 123 456'}" value="${esc(kind==='e'?x.e||'':x.p||'')}" aria-label="${kind==='e'?'Email':'Teléfono'}">
+    <button type="button" class="secondary r52-up" data-r52a="up" title="Hacer principal / subir" aria-label="Subir">↑</button>
+    <button type="button" class="danger r52-x" data-r52a="del" title="Quitar" aria-label="Quitar">✕</button></div>`;
+  function paint(list,kind,items){
+    list.innerHTML=items.map(x=>rowHTML(kind,x)).join('')||'<p class="muted r52-none">Ninguno.</p>';
+    mark(list);
+  }
+  function mark(list){
+    list.querySelectorAll('.r52-erow').forEach((r,i)=>{r.classList.toggle('r52-first',i===0);r.querySelector('[data-r52a=up]').disabled=(i===0);});
+  }
+  function inject(){
+    const body=$('studentProfileBody');if(!body||$('r52Ced'))return;
+    const em=$('profileEmail'),pl=$('profilePhone');if(!em||!pl)return;
+    const s=students.find(x=>String(x.id)===String(editId));if(!s)return;
+    em.closest('div').hidden=true;pl.closest('div').hidden=true;
+    const ed=document.createElement('div');ed.id='r52Ced';ed.className='r52-ced';
+    ed.innerHTML=`<div class="r52-esec"><b>✉️ Emails</b><span class="muted"> El primero es el principal: se usa para enviar mensajes.</span><div id="r52Em"></div><button type="button" class="secondary" data-r52a="adde">+ Añadir email</button></div>
+      <div class="r52-esec"><b>📱 Teléfonos</b><span class="muted"> El primero es el principal.</span><div id="r52Ph"></div><button type="button" class="secondary" data-r52a="addp">+ Añadir teléfono</button></div>`;
+    pl.closest('div').parentNode.appendChild(ed);
+    ed.style.gridColumn='1/-1';
+    paint($('r52Em'),'e',getEmails(s));
+    paint($('r52Ph'),'p',getPhones(s));
+  }
+  new MutationObserver(()=>{inject();decorate();}).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('#r52Ced [data-r52a]');if(!b)return;
+    const a=b.dataset.r52a;
+    if(a==='adde'){const l=$('r52Em');l.querySelector('.r52-none')?.remove();l.insertAdjacentHTML('beforeend',rowHTML('e',{l:getEmails({}).length||l.children.length?'Madre':'Alumno/a',n:'',e:''}));mark(l);l.lastElementChild.querySelector('[data-f=v]').focus();return;}
+    if(a==='addp'){const l=$('r52Ph');l.querySelector('.r52-none')?.remove();l.insertAdjacentHTML('beforeend',rowHTML('p',{l:l.children.length?'Madre':'Alumno/a',n:'',p:''}));mark(l);l.lastElementChild.querySelector('[data-f=v]').focus();return;}
+    const row=b.closest('.r52-erow'),list=row.parentNode;
+    if(a==='del'){row.remove();if(!list.children.length)list.innerHTML='<p class="muted r52-none">Ninguno.</p>';else mark(list);return;}
+    if(a==='up'&&row.previousElementSibling){list.insertBefore(row,row.previousElementSibling);mark(list);}
+  },true);
+  function read(){
+    const out={emails:[],phones:[],err:''};
+    const rd=(list,kind)=>[...list.querySelectorAll('.r52-erow')].map(r=>({l:clean(r.querySelector('[data-f=l]').value),n:clean(r.querySelector('[data-f=n]').value),v:clean(r.querySelector('[data-f=v]').value)})).filter(x=>x.v);
+    for(const x of rd($('r52Em'),'e')){
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.v)){out.err='El email «'+x.v+'» no parece válido.';return out;}
+      if(!out.emails.some(y=>lowEq(y.e,x.v)))out.emails.push({e:x.v,l:x.l,n:x.n});
+    }
+    for(const x of rd($('r52Ph'),'p')){
+      if(digits(x.v).length<6){out.err='El teléfono «'+x.v+'» no parece válido (necesita al menos 6 cifras).';return out;}
+      if(!out.phones.some(y=>digits(y.p)===digits(x.v)))out.phones.push({p:x.v,l:x.l,n:x.n});
+    }
+    return out;
+  }
+  const prevSave=window.saveStudentProfile;
+  if(typeof prevSave==='function')window.saveStudentProfile=function(id){
+    if(!$('r52Ced'))return prevSave.apply(this,arguments);
+    const d=read();
+    if(d.err){alert(d.err);return;}
+    $('profileEmail').value=d.emails[0]?d.emails[0].e:'';
+    $('profilePhone').value=d.phones[0]?d.phones[0].p:'';
+    const s=students.find(x=>String(x.id)===String(id)),before=s?s.updatedAt:null;
+    const r=prevSave.apply(this,arguments);
+    if(s&&s.updatedAt!==before){
+      s.emails=d.emails;s.phones=d.phones;
+      s.updatedAt=Math.max(Date.now(),Number(s.updatedAt||0)+1);
+      try{saveS();markLocalSyncDirty();curId=id;window.openStudentProfile(id);}catch(e){console.warn(e);}
+    }
+    return r;
+  };
 })();
 })();
 </script>
